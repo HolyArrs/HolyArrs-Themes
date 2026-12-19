@@ -7,10 +7,12 @@ A short reference. For a step by step guide, see [making themes](making-themes.m
 A theme is one folder in this repo:
 
 ```
-themes/<id>/
+themes/<official|community>/<active|inactive>/<id>/
   theme.json    the theme itself, up to 8 KB
   files/        pictures, a short video and other files, if the theme has any
 ```
+
+`official/` holds the themes the HolyArrs team makes, `community/` everyone else's. Only themes in an `active/` folder are built and listed in HolyArrs; `inactive/` keeps a theme in the repo without listing it. An id is used once across all four folders.
 
 There is no code in a theme. HolyArrs reads `theme.json` as data, checks every value and drops anything it doesn't know.
 

@@ -30,26 +30,26 @@ The source of truth is the schema: https://raw.githubusercontent.com/HolyArrs/Ho
 - `light` and `dark` each hold a palette. The keys are listed under `palette` in the schema. Colours are `#rrggbb` or `rgb(...)`.
 - `type`, `shape` and `effects` take only the values the schema lists. Ranges are `[min, max, default]`.
 - Text colours (`text`, `text-muted`, `accent-text`) should reach a 4.5:1 contrast on `bg` and `surface-1`.
-- Files go in `themes/<id>/files/`. Pictures: WebP, AVIF or PNG, up to 512 KB. Video: MP4 or WebM without sound, up to 2 MB. All together under 4 MB and 40 files.
+- Files go in `themes/community/active/<id>/files/`. Pictures: WebP, AVIF or PNG, up to 512 KB. Video: MP4 or WebM without sound, up to 2 MB. All together under 4 MB and 40 files.
 
-Good examples to copy from: https://github.com/HolyArrs/HolyArrs-Themes/tree/main/themes
+Good examples to copy from: https://github.com/HolyArrs/HolyArrs-Themes/tree/main/themes/official/active
 
 ## 3. Write the theme
 
-1. Write `themes/<id>/theme.json`, starting from the closest example theme.
-2. Add the files it names to `themes/<id>/files/`.
+1. Write `themes/community/active/<id>/theme.json`, starting from the closest example theme.
+2. Add the files it names to `themes/community/active/<id>/files/`.
 3. Tell the person they can also open it in HolyArrs (**Add-ons › Themes › Import a file**) to see it live, in light and dark.
 
 ## 4. Check it
 
 ```
-python .github/scripts/check.py themes/<id>
+python .github/scripts/check.py themes/community/active/<id>
 ```
 
 Fix every problem it prints and run it again until it passes. It needs only Python 3.
 
 ## 5. Send it
 
-With the person's yes: fork https://github.com/HolyArrs/HolyArrs-Themes, add the `themes/<id>/` folder only, and open one pull request. Do not add files to `list/` or `docs/assets/`, and do not edit the README; those are made after the merge.
+With the person's yes: fork https://github.com/HolyArrs/HolyArrs-Themes, add the `themes/community/active/<id>/` folder only, and open one pull request. Do not add files to `list/` or `docs/assets/`, and do not edit the README; those are made after the merge.
 
 A later change to the theme is a new pull request that raises `version`.

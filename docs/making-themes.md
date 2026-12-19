@@ -16,16 +16,16 @@ You can also write `theme.json` by hand. Start from a theme in [themes/](../them
 ## 2. Add it to this repo
 
 1. Fork this repo.
-2. Make a folder `themes/<id>/`. The id is lowercase letters, numbers and dashes, up to 40 characters.
+2. Make a folder `themes/community/active/<id>/`. The id is lowercase letters, numbers and dashes, up to 40 characters.
 3. Put your `theme.json` in it. Its `id` must match the folder name. `version` starts at `1.0.0`.
-4. Put pictures, video and other files in `themes/<id>/files/`, with the names your `theme.json` uses.
+4. Put pictures, video and other files in `themes/community/active/<id>/files/`, with the names your `theme.json` uses.
 
 ## 3. Check it
 
 You only need Python 3:
 
 ```
-python .github/scripts/check.py themes/<id>
+python .github/scripts/check.py themes/community/active/<id>
 ```
 
 It checks the file against the schema, the 8 KB cap and the file sizes, and prints every problem. Fix them and run it again until it passes.

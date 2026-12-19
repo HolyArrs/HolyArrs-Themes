@@ -3,7 +3,7 @@
     python .github/scripts/gallery.py [--stats stats.json] [--out docs/assets]
     python .github/scripts/gallery.py --alt     print the picture's alt text
 
-Reads themes/*/theme.json and, if given, stats.json (download counts, like the
+Reads the active themes (themes/*/active/*/theme.json) and, if given, stats.json (download counts, like the
 live https://api.holyarrs.com/addons/themes/stats.json). Writes themes-{dark,light}.svg with
 the first 3 themes and themes-more-{dark,light}.svg with the rest, each with a
 narrow -narrow.svg pair for phones. The pictures hold no outside links (GitHub
@@ -104,7 +104,7 @@ def mark(t):
 def load(folder, stats, pictures=True):
     """The themes to show, in the order of the list (by id)."""
     out = []
-    for f in sorted(pathlib.Path(folder).glob("*/theme.json")):
+    for f in sorted(pathlib.Path(folder).glob("*/active/*/theme.json"), key=lambda f: f.parent.name):
         try:
             t = json.loads(f.read_text(encoding="utf-8"))
         except Exception:

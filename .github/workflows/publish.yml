@@ -64,14 +64,14 @@ jobs:
         run: |
           cd themes
           if [ "$EVENT" = workflow_dispatch ]; then
-            [ "$PICK" = all ] && PICK=$(ls themes/*/theme.json | sed -nE 's#^themes/(.*)/theme\.json$#\1#p')
+            [ "$PICK" = all ] && PICK=$(ls themes/*/active/*/theme.json | sed -nE 's#^themes/[^/]+/active/(.*)/theme\.json$#\1#p')
             all=$(for id in $PICK; do [[ "$id" =~ ^[a-z0-9][a-z0-9-]{0,39}$ ]] && echo "$id"; done | sort -u | tr '\n' ' ')
           else
             git cat-file -e "$BEFORE^{commit}" 2>/dev/null || BEFORE=$(git rev-list --max-parents=0 HEAD | tail -n1)
-            all=$(git diff --name-only "$BEFORE" "$AFTER" -- themes | sed -nE 's#^themes/([a-z0-9][a-z0-9-]{0,39})/.*$#\1#p' | sort -u | tr '\n' ' ')
+            all=$(git diff --name-only "$BEFORE" "$AFTER" -- themes | sed -nE 's#^themes/(official|community)/active/([a-z0-9][a-z0-9-]{0,39})/.*$#\2#p' | sort -u | tr '\n' ' ')
           fi
           ids=; gone=
-          for id in $all; do if [ -f "themes/$id/theme.json" ]; then ids="$ids $id"; else gone="$gone $id"; fi; done
+          for id in $all; do if ls themes/*/active/"$id"/theme.json >/dev/null 2>&1; then ids="$ids $id"; else gone="$gone $id"; fi; done
           echo "ids=${ids# }" >> "$GITHUB_OUTPUT"
           echo "gone=${gone# }" >> "$GITHUB_OUTPUT"
           echo "changed: ${ids:- none}; removed: ${gone:- none}"

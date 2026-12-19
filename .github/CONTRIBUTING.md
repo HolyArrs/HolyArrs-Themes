@@ -3,14 +3,14 @@
 A pull request adds one theme, in its own folder:
 
 ```
-themes/<id>/
+themes/community/active/<id>/
   theme.json
   files/        your pictures or video, if you have any
 ```
 
 That's all you send.
 
-The quickest way to make the file is the editor in HolyArrs (**Add-ons › Themes › New theme**, then **Export**). If you write it by hand, start from one of the themes in `themes/` and keep to [themes/schema.json](../themes/schema.json).
+The quickest way to make the file is the editor in HolyArrs (**Add-ons › Themes › New theme**, then **Export**). If you write it by hand, start from one of the themes in `themes/official/active/` and keep to [themes/schema.json](../themes/schema.json).
 
 Before you open it, check:
 

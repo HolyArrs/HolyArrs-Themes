@@ -74,15 +74,15 @@ No internet on your server? Download the theme's `.holytheme` file from [list/th
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="themes/christmas"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/christmas-light.webp"><img src="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/christmas-dark.webp" width="100%" alt="Christmas theme"></picture></a><br><b>Christmas</b><br><sub>Snow falls over a cosy winter village at night.</sub></td>
-<td width="50%" align="center"><a href="themes/glass"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/glass-light.webp"><img src="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/glass-dark.webp" width="100%" alt="Glass theme"></picture></a><br><b>Glass</b><br><sub>Frosted see-through panels over a soft blurred backdrop.</sub></td>
+<td width="50%" align="center"><a href="themes/official/active/christmas"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/christmas-light.webp"><img src="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/christmas-dark.webp" width="100%" alt="Christmas theme"></picture></a><br><b>Christmas</b><br><sub>Snow falls over a cosy winter village at night.</sub></td>
+<td width="50%" align="center"><a href="themes/official/active/glass"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/glass-light.webp"><img src="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/glass-dark.webp" width="100%" alt="Glass theme"></picture></a><br><b>Glass</b><br><sub>Frosted see-through panels over a soft blurred backdrop.</sub></td>
 </tr>
 <tr>
-<td width="50%" align="center"><a href="themes/matrix"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/matrix-light.webp"><img src="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/matrix-dark.webp" width="100%" alt="Matrix theme"></picture></a><br><b>Matrix</b><br><sub>Green code rains down a black screen.</sub></td>
-<td width="50%" align="center"><a href="themes/ocean"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/ocean-light.webp"><img src="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/ocean-dark.webp" width="100%" alt="Ocean theme"></picture></a><br><b>Ocean</b><br><sub>An underwater aquarium with fish drifting past.</sub></td>
+<td width="50%" align="center"><a href="themes/official/active/matrix"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/matrix-light.webp"><img src="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/matrix-dark.webp" width="100%" alt="Matrix theme"></picture></a><br><b>Matrix</b><br><sub>Green code rains down a black screen.</sub></td>
+<td width="50%" align="center"><a href="themes/official/active/ocean"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/ocean-light.webp"><img src="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/ocean-dark.webp" width="100%" alt="Ocean theme"></picture></a><br><b>Ocean</b><br><sub>An underwater aquarium with fish drifting past.</sub></td>
 </tr>
 <tr>
-<td width="50%" align="center"><a href="themes/retro"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/retro-light.webp"><img src="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/retro-dark.webp" width="100%" alt="Retro theme"></picture></a><br><b>Retro</b><br><sub>Old desktop computer style.</sub></td>
+<td width="50%" align="center"><a href="themes/official/active/retro"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/retro-light.webp"><img src="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/retro-dark.webp" width="100%" alt="Retro theme"></picture></a><br><b>Retro</b><br><sub>Old desktop computer style.</sub></td>
 </tr>
 </table>
 
@@ -158,8 +158,8 @@ Read https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/main/docs/for-ai
 To list your theme here:
 
 1. Fork this repo.
-2. Add your theme as `themes/<id>/theme.json`. The id is lowercase letters, numbers and dashes, up to 40 characters. `version` is three numbers, like `1.0.0`.
-3. Add your pictures or video, if any, in `themes/<id>/files/`, named the way your theme file names them.
+2. Add your theme as `themes/community/active/<id>/theme.json`. The id is lowercase letters, numbers and dashes, up to 40 characters. `version` is three numbers, like `1.0.0`.
+3. Add your pictures or video, if any, in `themes/community/active/<id>/files/`, named the way your theme file names them.
 4. Run `python .github/scripts/check.py`. It checks the file against the schema, the 8 KB cap and the picture sizes. The same check runs on every pull request.
 5. Open one pull request. HolyArrs is started with sample content and your theme, and the light and dark previews show up as a comment on the pull request. We try it in light and dark before we merge.
 
@@ -191,8 +191,10 @@ A new version of your theme is a new pull request that raises `version`.
 <summary><b>What's in here</b></summary>
 
 ```
-themes/             one folder per theme: theme.json, and files/ for its
-                    pictures and video. schema.json is the file format
+themes/             official/ (ours) and community/ (everyone else's), each
+                    with active/ (listed in HolyArrs) and inactive/ (kept,
+                    not listed). One folder per theme: theme.json, and files/
+                    for its pictures and video. schema.json is the file format
 docs/assets/        the cover and the diagrams
 .github/            the guide for adding a theme, the report form, the check
                     and preview on every pull request, and the publish step

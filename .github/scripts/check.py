@@ -1,8 +1,9 @@
 """Checks theme files.
 
     python .github/scripts/check.py
-        every theme in themes/ (what the pull request check runs)
-    python .github/scripts/check.py themes/<id>
+        every theme under themes/official and themes/community, active and
+        inactive, and the layout itself (what the pull request check runs)
+    python .github/scripts/check.py themes/<official|community>/<active|inactive>/<id>
         one theme
 
 Uses only the Python standard library. Prints every problem, exits 1 if there is one.
@@ -16,6 +17,9 @@ import sys
 
 root = pathlib.Path(__file__).resolve().parents[2]
 themes = root / "themes"
+# themes/<owner>/<state>/<id>/theme.json
+OWNERS = ("official", "community")
+STATES = ("active", "inactive")
 cards = root / "docs/assets/cards"
 schema = json.loads((themes / "schema.json").read_text(encoding="utf-8"))
 
@@ -193,22 +197,54 @@ def check_files(tid, home, used):
     return problems
 
 
+def check_layout():
+    """Only themes/<official|community>/<active|inactive>/<id>/ folders, plus the READMEs and .gitkeep files."""
+    problems = []
+    shape = "a theme goes in themes/<official|community>/<active|inactive>/<id>/theme.json"
+    for x in sorted(themes.iterdir()):
+        if x.is_file():
+            if x.name not in ("schema.json", "README.md"):
+                problems.append(f"themes/{x.name}: {shape}")
+        elif x.name not in OWNERS:
+            problems.append(f"themes/{x.name}/: {shape}")
+    for owner in OWNERS:
+        if not (themes / owner).is_dir():
+            continue
+        for x in sorted((themes / owner).iterdir()):
+            rel = x.relative_to(root).as_posix()
+            if x.is_file():
+                if x.name not in ("README.md", ".gitkeep"):
+                    problems.append(f"{rel}: {shape}")
+            elif x.name not in STATES:
+                problems.append(f"{rel}/: {shape}")
+            else:
+                for y in sorted(x.iterdir()):
+                    yrel = y.relative_to(root).as_posix()
+                    if y.is_file() and y.name != ".gitkeep":
+                        problems.append(f"{yrel}: {shape}")
+                    elif y.is_dir() and not (y / "theme.json").is_file():
+                        problems.append(f"{yrel}/: no theme.json in this folder")
+    return problems
+
+
 def main(args):
     if args:
         paths = [p / "theme.json" if p.is_dir() else p for p in (pathlib.Path(a).resolve() for a in args)]
     else:
-        paths = sorted(themes.glob("*/theme.json"))
+        paths = sorted(themes.glob("*/*/*/theme.json"))
     problems = []
     for p in paths:
         problems += check_theme(p)
-    # Folders and cards that belong to no theme.
+    # The layout, and folders and cards that belong to no theme.
     if not args:
+        problems += check_layout()
         ids = {p.parent.name for p in paths}
-        for x in sorted(themes.iterdir()):
-            if x.is_dir() and x.name not in ids:
-                problems.append(f"themes/{x.name}/: no theme.json in this folder")
-            elif x.is_file() and x.name != "schema.json":
-                problems.append(f"themes/{x.name}: a theme is a folder, themes/<id>/theme.json")
+        seen = {}
+        for p in paths:
+            seen.setdefault(p.parent.name, []).append(p.parent.relative_to(root).as_posix())
+        for tid, homes in sorted(seen.items()):
+            if len(homes) > 1:
+                problems.append(f"{tid}: one id, more than one folder ({', '.join(homes)})")
         for c in sorted(cards.glob("*.webp")):
             if c.stem.rsplit("-", 1)[0] not in ids:
                 problems.append(f"docs/assets/cards/{c.name}: no theme with this id")

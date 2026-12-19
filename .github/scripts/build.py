@@ -9,7 +9,10 @@
         first compares with the list already published (the themes.payload.json
         on main) and fails if a theme changed but its version did not
 
-A pack is a zip of theme.json and assets/<the files in themes/<id>/files/>. It is
+Only active themes are built: themes/official/active/<id>/ and
+themes/community/active/<id>/. Those in inactive/ are kept but not listed.
+
+A pack is a zip of theme.json and assets/<the files in the theme's files/>. It is
 stored, not compressed, with fixed dates, so the same theme always gives the
 same bytes and the same sha256.
 
@@ -35,11 +38,16 @@ MIN_APP = "1.4.0"
 DATE = (2026, 1, 1, 0, 0, 0)
 
 
-def pack(tid):
-    src = themes / tid / "theme.json"
+def folders():
+    """Each active theme's folder by id: themes/official/active/<id> and themes/community/active/<id>."""
+    return {p.parent.name: p.parent for p in sorted(themes.glob("*/active/*/theme.json"))}
+
+
+def pack(home):
+    src = home / "theme.json"
     # LF always, so a Windows checkout builds the same bytes.
     files = [("theme.json", src.read_bytes().replace(b"\r\n", b"\n"))]
-    folder = themes / tid / "files"
+    folder = home / "files"
     if folder.is_dir():
         for f in sorted(folder.rglob("*")):
             if f.is_file():
@@ -55,11 +63,12 @@ def pack(tid):
 
 
 def build(old_stats):
-    ids = sorted(p.parent.name for p in themes.glob("*/theme.json"))
+    homes = folders()
+    ids = sorted(homes)
     packs, entries = {}, []
     for tid in ids:
-        t = json.loads((themes / tid / "theme.json").read_text(encoding="utf-8"))
-        data = pack(tid)
+        t = json.loads((homes[tid] / "theme.json").read_text(encoding="utf-8"))
+        data = pack(homes[tid])
         name = f"themes/{tid}-{t['version']}.theme"
         packs[name] = data
         entries.append({"id": tid, "version": t["version"], "sha256": hashlib.sha256(data).hexdigest(),
@@ -75,8 +84,10 @@ def build(old_stats):
 def unraised(payload, published):
     """A message per theme whose pack differs from the published one with the same version."""
     old = {(e["id"], e["version"]): e["sha256"] for e in published["entries"]}
-    return [f"themes/{e['id']}/ changed, but its version is still {e['version']}, which is already published "
-            f"and can't change. Raise \"version\" in themes/{e['id']}/theme.json."
+    homes = folders()
+    where = lambda tid: homes[tid].relative_to(root).as_posix() if tid in homes else f"themes/.../{tid}"
+    return [f"{where(e['id'])}/ changed, but its version is still {e['version']}, which is already published "
+            f"and can't change. Raise \"version\" in {where(e['id'])}/theme.json."
             for e in payload["entries"] if old.get((e["id"], e["version"]), e["sha256"]) != e["sha256"]]
 
 

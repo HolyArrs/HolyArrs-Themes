@@ -38,8 +38,8 @@ jobs:
           HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           cd themes
-          ids=$(git diff --name-only "$BASE...$HEAD" -- themes | sed -nE 's#^themes/([a-z0-9][a-z0-9-]{0,39})/.*$#\1#p' | sort -u \
-            | while read -r id; do [ -f "themes/$id/theme.json" ] && echo "$id"; done | head -n 8 | tr '\n' ' ')
+          ids=$(git diff --name-only "$BASE...$HEAD" -- themes | sed -nE 's#^themes/(official|community)/active/([a-z0-9][a-z0-9-]{0,39})/.*$#\2#p' | sort -u \
+            | while read -r id; do ls themes/*/active/"$id"/theme.json >/dev/null 2>&1 && echo "$id"; done | head -n 8 | tr '\n' ' ')
           echo "ids=$ids" >> "$GITHUB_OUTPUT"
           echo "themes: ${ids:-none}"
       - name: Get HolyArrs

@@ -28,11 +28,12 @@ FIRST = 3
 
 def themes():
     out = []
-    for f in sorted((root / "themes").glob("*/theme.json")):
+    # Active themes only, official and community, by id (the order of the list).
+    for f in sorted((root / "themes").glob("*/active/*/theme.json"), key=lambda f: f.parent.name):
         t = json.loads(f.read_text(encoding="utf-8"))
         desc = " ".join(str(t.get("description", "")).split())
         first = re.split(r"(?<=[.!?])\s", desc, maxsplit=1)[0]
-        out.append({"id": f.parent.name, "name": str(t.get("name", f.parent.name)), "blurb": first})
+        out.append({"id": f.parent.name, "path": f.parent.relative_to(root).as_posix(), "name": str(t.get("name", f.parent.name)), "blurb": first})
     return out
 
 
@@ -50,7 +51,7 @@ def picture(stem, alt):
 
 def cell(t):
     c = f"https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/{t['id']}"
-    return (f'<td width="50%" align="center"><a href="themes/{t["id"]}"><picture>'
+    return (f'<td width="50%" align="center"><a href="{t["path"]}"><picture>'
             f'<source media="(prefers-color-scheme: light)" srcset="{c}-light.webp">'
             f'<img src="{c}-dark.webp" width="100%" alt="{esc(t["name"])} theme"></picture></a>'
             f'<br><b>{esc(t["name"])}</b><br><sub>{esc(t["blurb"])}</sub></td>')
