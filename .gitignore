@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+# Signing keys never belong here.
+*.key
+*.pem
+*.priv
+# Local pack builds.
+dist/
+*.theme
+# list/ is built by publish.yml and kept on the published branch.
+list/
