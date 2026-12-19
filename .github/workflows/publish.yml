@@ -1,0 +1,342 @@
+# Run by hand after a merge: makes the previews for the themes picked, rebuilds
+# list/, the README cards, the gallery pictures and the downloads badge, and pushes
+# them to the published branch (the full photos and loops stay a run artifact, they
+# are too big for git), then signs and uploads the list (the sign job, in the
+# theme-signing environment) and checks the live list. Nothing is pushed to main:
+# it only changes through pull requests.
+# Nothing goes live until it is started by hand. Fallback: run it with resign_only
+# to sign and upload the list already on the published branch again (no previews).
+name: HolyArrs Themes - Publish
+
+on:
+  # By hand only: make the previews for some themes (or all) and publish.
+  workflow_dispatch:
+    inputs:
+      themes:
+        description: theme ids, space separated, or all
+        required: true
+        default: all
+      resign_only:
+        description: Only sign and upload the list already on the published branch (no previews, no push)
+        type: boolean
+        default: false
+      app_ref:
+        description: With resign_only, a HolyArrs release tag (for example 1.4.0) or a full commit on HolyArrs main or a release/* branch. Empty uses the pinned one
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+# One list change at a time, so two runs never sign the same counter.
+concurrency:
+  group: theme-lists
+  cancel-in-progress: false
+
+env:
+  # The HolyArrs the previews are made and the list is signed with (release/1.4.0).
+  APP_SHA: 487f1a96c65d5e734e10451baf1a34dfc5eea066
+
+jobs:
+  # Renders the merged themes with npm, Playwright and HolyArrs: read-only, no stored token.
+  capture:
+    if: ${{ !inputs.resign_only }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    outputs:
+      ids: ${{ steps.ids.outputs.ids }}
+      gone: ${{ steps.ids.outputs.gone }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: themes
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Which themes changed
+        id: ids
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          EVENT: ${{ github.event_name }}
+          PICK: ${{ inputs.themes }}
+        run: |
+          cd themes
+          if [ "$EVENT" = workflow_dispatch ]; then
+            [ "$PICK" = all ] && PICK=$(ls themes/*/active/*/theme.json | sed -nE 's#^themes/[^/]+/active/(.*)/theme\.json$#\1#p')
+            all=$(for id in $PICK; do [[ "$id" =~ ^[a-z0-9][a-z0-9-]{0,39}$ ]] && echo "$id"; done | sort -u | tr '\n' ' ')
+          else
+            git cat-file -e "$BEFORE^{commit}" 2>/dev/null || BEFORE=$(git rev-list --max-parents=0 HEAD | tail -n1)
+            all=$(git diff --name-only "$BEFORE" "$AFTER" -- themes | sed -nE 's#^themes/(official|community)/active/([a-z0-9][a-z0-9-]{0,39})/.*$#\2#p' | sort -u | tr '\n' ' ')
+          fi
+          ids=; gone=
+          for id in $all; do if ls themes/*/active/"$id"/theme.json >/dev/null 2>&1; then ids="$ids $id"; else gone="$gone $id"; fi; done
+          echo "ids=${ids# }" >> "$GITHUB_OUTPUT"
+          echo "gone=${gone# }" >> "$GITHUB_OUTPUT"
+          echo "changed: ${ids:- none}; removed: ${gone:- none}"
+      - name: Get HolyArrs
+        if: steps.ids.outputs.ids != ''
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: HolyArrs/HolyArrs
+          ref: ${{ env.APP_SHA }}
+          path: holyarrs
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        if: steps.ids.outputs.ids != ''
+        with:
+          go-version-file: holyarrs/go.mod
+          cache-dependency-path: holyarrs/go.sum
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.ids.outputs.ids != ''
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: holyarrs/app/frontend/package-lock.json
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: steps.ids.outputs.ids != ''
+        with:
+          python-version: "3.12"
+      - name: Build HolyArrs
+        if: steps.ids.outputs.ids != ''
+        working-directory: holyarrs/app/frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core >/dev/null
+          python -m pip install --quiet pillow
+      - name: Capture
+        if: steps.ids.outputs.ids != ''
+        run: bash themes/.github/scripts/preview/capture.sh holyarrs themes out ${{ steps.ids.outputs.ids }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.ids.outputs.ids != ''
+        with:
+          name: publish-previews
+          path: out/
+          retention-days: 90
+          if-no-files-found: error
+
+  # Only puts the files in place, rebuilds list/ (standard-library Python from main) and pushes them
+  # to the published branch. No npm, no rendering.
+  commit:
+    needs: capture
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # pushes the published branch, never main
+    outputs:
+      pub_sha: ${{ steps.commit.outputs.pub_sha }}
+      app_sha: ${{ env.APP_SHA }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: themes
+          persist-credentials: false
+      - name: Get the published branch (list/, cards, gallery, badges)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: published
+          path: pub
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: needs.capture.outputs.ids != ''
+        with:
+          name: publish-previews
+          path: out
+      - name: Put the cards in place and rebuild list/
+        env:
+          IDS: ${{ needs.capture.outputs.ids }}
+          GONE: ${{ needs.capture.outputs.gone }}
+        run: |
+          cd themes
+          # Only regular files named for a theme picked in this run are taken from the artifact.
+          for f in ../out/cards/*; do
+            [ -e "$f" ] || [ -L "$f" ] || continue
+            n=$(basename "$f")
+            [ -f "$f" ] && [ ! -L "$f" ] || { echo "not a regular file: $n"; exit 1; }
+            [[ "$n" =~ ^([a-z0-9][a-z0-9-]{0,39})-(light|dark)\.webp$ ]] || { echo "unexpected file $n"; exit 1; }
+            [[ " $IDS " == *" ${BASH_REMATCH[1]} "* ]] || { echo "$n is not for a theme picked in this run"; exit 1; }
+          done
+          # The README cards live on the published branch; removed themes lose theirs.
+          cards=../pub/assets/cards
+          mkdir -p "$cards"
+          for id in $IDS $GONE; do
+            rm -f "$cards/$id-light.webp" "$cards/$id-dark.webp"
+          done
+          for id in $IDS; do
+            for m in light dark; do
+              cp -- "../out/cards/$id-$m.webp" "$cards/"
+            done
+          done
+          # list/ lives on the published branch: start from it, so the counter and the numbers carry on.
+          rm -rf list
+          if [ -d ../pub/list ]; then cp -r ../pub/list list; fi
+          python3 .github/scripts/build.py
+          python3 .github/scripts/check.py
+          python3 .github/scripts/build.py --check
+          rm -rf ../pub/list
+          cp -r list ../pub/list
+          # The gallery pictures and the downloads badge, with the live download counts when they load.
+          curl -fsS --max-time 20 https://api.holyarrs.com/addons/themes/stats.json -o "$RUNNER_TEMP/stats.json" || cp list/stats.json "$RUNNER_TEMP/stats.json"
+          python3 .github/scripts/gallery.py --stats "$RUNNER_TEMP/stats.json" --out ../pub/assets
+          python3 .github/scripts/readme.py --badges ../pub/badges --stats "$RUNNER_TEMP/stats.json"
+      - name: Push to the published branch
+        id: commit
+        env:
+          IDS: ${{ needs.capture.outputs.ids }}
+          GONE: ${{ needs.capture.outputs.gone }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd pub
+          git add -A list assets badges
+          if ! git diff --cached --quiet; then
+            git -c user.name=CoderLuii -c user.email=ship@coderluii.dev commit -q -m "Cards and list from ${GITHUB_SHA}: ${IDS:-}${GONE:+ (removed: $GONE)}"
+            url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+            ok=
+            for i in 1 2 3; do
+              git -c user.name=CoderLuii -c user.email=ship@coderluii.dev pull -q --rebase "$url" published && git push -q "$url" HEAD:published && { ok=1; break; }
+              sleep 5
+            done
+            [ -n "$ok" ] || { echo "could not push the published branch"; exit 1; }
+          else
+            echo "published branch unchanged"
+          fi
+          echo "pub_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  # Signs, uploads and checks the live list: no npm, no rendering. The signing key
+  # only lives in this job.
+  sign:
+    needs: commit
+    # Runs after commit, or alone with resign_only.
+    if: ${{ always() && github.ref == 'refs/heads/main' && (inputs.resign_only || needs.commit.result == 'success') }}
+    # GitHub-hosted only: the key file must never land on a runner that is kept.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Settings > Environments > theme-signing allows only main and holds the
+    # key (it has no passphrase) as an environment secret, never a repo secret.
+    environment:
+      name: theme-signing
+      deployment: false   # keep the key protected, no public deployment record
+    permissions:
+      contents: read
+    steps:
+      - name: Check the inputs
+        id: check
+        env:
+          IN_REF: ${{ inputs.app_ref || env.APP_SHA }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$IN_REF" =~ ^[0-9a-f]{40}$ ]]; then
+            # A full commit is used only when it is on HolyArrs main or a release branch.
+            OK=
+            for b in main $(gh api "repos/HolyArrs/HolyArrs/branches?per_page=100" --jq '.[].name | select(startswith("release/"))'); do
+              ST=$(gh api "repos/HolyArrs/HolyArrs/compare/$IN_REF...$b" --jq .status 2>/dev/null || true)
+              if [ "$ST" = ahead ] || [ "$ST" = identical ]; then OK=1; break; fi
+            done
+            [ -n "$OK" ] || { echo "commit $IN_REF is not on HolyArrs main or a release branch"; exit 1; }
+            SHA=$IN_REF
+          else
+            [[ "$IN_REF" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "app_ref must be a release tag like 1.4.0 or a full commit"; exit 1; }
+            # Pin the tag to its commit so a moved tag can't swap the code mid-run.
+            SHA=$(git ls-remote https://github.com/HolyArrs/HolyArrs "refs/tags/$IN_REF^{}" | cut -f1)
+            [ -n "$SHA" ] || SHA=$(git ls-remote https://github.com/HolyArrs/HolyArrs "refs/tags/$IN_REF" | cut -f1)
+            [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "tag $IN_REF not found"; exit 1; }
+          fi
+          echo "app_sha=$SHA" >> "$GITHUB_OUTPUT"
+
+      - name: Get this repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          path: list
+          persist-credentials: false
+      - name: Get the published branch (list/)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.commit.outputs.pub_sha || 'published' }}
+          path: pub
+          persist-credentials: false
+      - name: Get the HolyArrs source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: HolyArrs/HolyArrs
+          ref: ${{ steps.check.outputs.app_sha }}
+          path: holyarrs
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: holyarrs/go.mod
+          cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Check the packs and the list are built
+        run: |
+          # list/ lives on the published branch; it must match what main's themes/ build.
+          rm -rf list/list
+          cp -r pub/list list/list
+          python list/.github/scripts/build.py --check
+      - name: Build the signing tool
+        env:
+          GOTOOLCHAIN: local
+          GOFLAGS: -mod=readonly
+        run: go build -C holyarrs -trimpath -o "$RUNNER_TEMP/pluginkey" ./app/backend/tools/pluginkey
+
+      - name: Write the signing key to a private temp file
+        env:
+          THEME_SIGNING_KEY: ${{ secrets.THEME_SIGNING_KEY }}
+        run: |
+          [ -n "$THEME_SIGNING_KEY" ] || { echo "THEME_SIGNING_KEY is not set in the theme-signing environment"; exit 1; }
+          umask 077
+          mkdir -p "$RUNNER_TEMP/sk"
+          printf '%s\n' "$THEME_SIGNING_KEY" > "$RUNNER_TEMP/sk/theme-signing.key"
+
+      - name: Sign the list
+        run: |
+          OUT="$RUNNER_TEMP/site"
+          mkdir -p "$OUT"
+          "$RUNNER_TEMP/pluginkey" sign -key "$RUNNER_TEMP/sk/theme-signing.key" -kind themes \
+            -in list/list/themes.payload.json -out "$OUT/themes.json"
+          cp -r list/list/themes list/list/stats.json "$OUT/"
+
+      - name: Remove the signing key
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/sk/theme-signing.key" ]; then shred -u "$RUNNER_TEMP/sk/theme-signing.key"; fi
+          rm -rf "$RUNNER_TEMP/sk"
+
+      - name: Check the signed list
+        run: |
+          OUT="$RUNNER_TEMP/site"
+          # Signed with the key the app pins for themes.
+          "$RUNNER_TEMP/pluginkey" verify -pub holyarrs/deploy/release/themes/keys/main.pub -in "$OUT/themes.json"
+          # The signed bytes are the payload, and every pack matches its entry.
+          python3 - "$OUT" list/list/themes.payload.json <<'PY'
+          import base64, hashlib, json, os, sys
+          out, payload_path = sys.argv[1], sys.argv[2]
+          signed = json.load(open(os.path.join(out, "themes.json")))
+          payload = base64.b64decode(signed["payload"])
+          if json.loads(payload) != json.load(open(payload_path, "rb")):
+              sys.exit("the signed payload is not themes.payload.json")
+          p = json.loads(payload)
+          if p.get("kind") != "themes" or not p.get("entries"):
+              sys.exit("not a themes list")
+          for e in p["entries"]:
+              f = os.path.join(out, "themes", f"{e['id']}-{e['version']}.theme")
+              b = open(f, "rb").read()
+              if hashlib.sha256(b).hexdigest() != e["sha256"] or len(b) != e["size"]:
+                  sys.exit(f"{f} does not match its entry")
+          print(f"OK: counter {p['counter']}, {len(p['entries'])} packs")
+          PY
+
+      - name: Upload to R2 (bucket holyarrs-themes)
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_THEMES_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_THEMES_SECRET_ACCESS_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+        run: bash list/.github/scripts/live.sh upload "$RUNNER_TEMP/site"
+
+      - name: Check the live site
+        run: bash list/.github/scripts/live.sh check "$RUNNER_TEMP/site"

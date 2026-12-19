@@ -1,0 +1,40 @@
+# Checks every theme file against themes/schema.json, the 8 KB cap and the
+# picture, video and card caps, that a changed theme raises its version, and
+# that the packs build, on each pull request and push. Cards and list/ are made
+# by publish.yml after the merge.
+# Nothing is signed or uploaded here.
+name: HolyArrs Themes - Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2   # HEAD^1 is main before this change
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Check the theme files
+        run: |
+          python .github/scripts/check.py
+          python .github/scripts/check_test.py
+          python .github/scripts/readme.py --check
+      # list/ is rebuilt by publish.yml after the merge and kept on the published
+      # branch, so a pull request needn't carry it; this shows the packs build. The
+      # versions are compared with the published list.
+      - name: Check the versions and that the packs build
+        run: |
+          git fetch -q --depth 1 origin published
+          git show FETCH_HEAD:list/themes.payload.json > "$RUNNER_TEMP/published.json"
+          python .github/scripts/build.py --published "$RUNNER_TEMP/published.json"

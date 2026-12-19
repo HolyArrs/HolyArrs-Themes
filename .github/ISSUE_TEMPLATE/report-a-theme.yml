@@ -1,0 +1,34 @@
+name: Report a theme
+description: A theme looks broken, is hard to read, or won't install.
+body:
+  - type: input
+    id: theme
+    attributes:
+      label: Theme id and version
+      placeholder: retro 1
+    validations:
+      required: true
+  - type: input
+    id: holyarrs
+    attributes:
+      label: HolyArrs version
+      placeholder: 1.4.0
+    validations:
+      required: true
+  - type: dropdown
+    id: look
+    attributes:
+      label: Light or dark
+      options:
+        - Light
+        - Dark
+        - Both
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you expected, and what you saw instead. A screenshot helps.
+    validations:
+      required: true

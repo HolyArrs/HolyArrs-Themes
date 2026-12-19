@@ -1,0 +1,121 @@
+# Shows the previews from preview.yml on the pull request. It never runs the
+# pull request's code: it only reads the artifact, checks every file in it,
+# keeps the cards and posters on the previews branch (pr-<number>/) so the
+# comment can show them, and writes one comment that it updates on each run.
+name: HolyArrs Themes - Preview comment
+
+on:
+  workflow_run:
+    workflows: ["HolyArrs Themes - Preview"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-comment
+  cancel-in-progress: false
+
+jobs:
+  comment:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write        # the previews branch only
+      pull-requests: write   # the comment
+      actions: read          # the artifact
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      RUN_ID: ${{ github.event.workflow_run.id }}
+      RUN_URL: ${{ github.event.workflow_run.html_url }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - name: Get the previews
+        id: get
+        run: |
+          if ! gh run download "$RUN_ID" -R "$REPO" -n theme-previews -D in 2>/dev/null; then
+            echo "no previews in this run (no theme changed)"; echo "skip=1" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+      - name: Check the files
+        if: steps.get.outputs.skip != '1'
+        id: check
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, re, subprocess, sys
+          root = pathlib.Path("in")
+          info = json.loads((root / "pr.json").read_text())
+          pr, head, ids = info["pr"], info["head"], info["ids"]
+          if not isinstance(pr, int) or not isinstance(ids, list) or not ids or len(ids) > 8:
+              sys.exit("bad pr.json")
+          for i in ids:
+              if not isinstance(i, str) or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,39}", i):
+                  sys.exit(f"bad id {i!r}")
+          # The artifact must belong to the pull request's current head.
+          real = subprocess.run(["gh", "api", f"repos/{os.environ['REPO']}/pulls/{pr}", "--jq", ".head.sha"],
+                                capture_output=True, text=True, check=True).stdout.strip()
+          if head != os.environ["HEAD_SHA"] or real != head:
+              sys.exit(f"the artifact is for {head}, the pull request is at {real}")
+          names = re.compile(r"(cards|previews)/(%s)-(light|dark)(-closeup)?(\.2x|\.poster)?\.(webp|mp4|webm)" % "|".join(map(re.escape, ids)))
+          caps = {"webp": 2 << 20, "mp4": 4 << 20, "webm": 4 << 20}
+          for f in root.rglob("*"):
+              if f.is_file() and f.name != "pr.json":
+                  rel = f.relative_to(root).as_posix()
+                  m = names.fullmatch(rel)
+                  if not m or f.stat().st_size > caps[m.group(6)] or (m.group(1) == "cards" and f.stat().st_size > 32 << 10):
+                      sys.exit(f"unexpected file {rel}")
+                  magic = f.read_bytes()[:12]
+                  ok = {"webp": magic[:4] == b"RIFF" and magic[8:12] == b"WEBP", "mp4": magic[4:8] == b"ftyp", "webm": magic[:4] == b"\x1aE\xdf\xa3"}
+                  if not ok[m.group(6)]:
+                      sys.exit(f"{rel} is not a {m.group(6)}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as o:
+              o.write(f"pr={pr}\nids={' '.join(ids)}\n")
+          PY
+      - name: Keep the cards on the previews branch
+        if: steps.get.outputs.skip != '1'
+        id: push
+        env:
+          PR: ${{ steps.check.outputs.pr }}
+        run: |
+          git init -q pv && cd pv
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
+          if git fetch -q --depth 1 origin previews; then git checkout -q -b previews FETCH_HEAD; else git checkout -q --orphan previews; fi
+          rm -rf "pr-$PR" && mkdir -p "pr-$PR"
+          cp ../in/cards/*.webp "pr-$PR/"
+          cp ../in/previews/*.poster.webp "pr-$PR/" 2>/dev/null || true
+          printf 'Preview cards for theme pull requests. Made by preview-comment.yml; never merged.\n' > README.md
+          git add -A
+          git commit -q -m "Previews for pull request #$PR" || true
+          git push -q origin HEAD:previews
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Comment
+        if: steps.get.outputs.skip != '1'
+        env:
+          PR: ${{ steps.check.outputs.pr }}
+          IDS: ${{ steps.check.outputs.ids }}
+          SHA: ${{ steps.push.outputs.sha }}
+        run: |
+          python3 - > body.md <<'PY'
+          import os, pathlib
+          pr, sha, repo = os.environ["PR"], os.environ["SHA"], os.environ["REPO"]
+          url = lambda f: f"https://github.com/{repo}/blob/{sha}/pr-{pr}/{f}?raw=true"
+          have = {p.name for p in pathlib.Path("in/previews").glob("*")}
+          print("<!-- theme-preview -->")
+          print(f"### Theme preview\n\nMade with HolyArrs on sample content for {os.environ['HEAD_SHA'][:7]}.\n")
+          for tid in os.environ["IDS"].split():
+              print(f"**{tid}**\n\n| Light | Dark |\n|---|---|")
+              print(f"| <img src=\"{url(tid + '-light.webp')}\" width=\"360\" alt=\"{tid} light\"> | <img src=\"{url(tid + '-dark.webp')}\" width=\"360\" alt=\"{tid} dark\"> |")
+              close = [m for m in ("light", "dark") if f"{tid}-{m}-closeup.mp4" in have]
+              print(f"\nFull photos at 1x and 2x, 6 s loops (MP4 and WebM) with posters{', close-ups for ' + ' and '.join(close) if close else ''}.\n")
+          print(f"All files: [theme-previews]({os.environ['RUN_URL']}#artifacts) (kept 30 days). They are made again when the theme is merged, so nothing here needs adding to the pull request.")
+          PY
+          id=$(gh api "repos/$REPO/issues/$PR/comments?per_page=100" --jq '[.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- theme-preview -->")))][0].id // empty')
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$REPO/issues/comments/$id" -F body=@body.md >/dev/null
+          else
+            gh api "repos/$REPO/issues/$PR/comments" -F body=@body.md >/dev/null
+          fi
+          echo "commented on #$PR"
