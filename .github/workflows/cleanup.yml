@@ -1,0 +1,62 @@
+# Tidies up after a pull request closes. It never checks out or runs the pull
+# request's code. A pull request closed without merging loses its branch when
+# that branch lives in this repo (a merged one is removed by GitHub already).
+# Its preview cards come off the previews branch either way.
+name: HolyArrs Themes - Cleanup
+
+on:
+  pull_request_target:
+    types: [closed]
+
+permissions:
+  contents: read
+
+jobs:
+  branch:
+    if: >-
+      !github.event.pull_request.merged &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write   # delete the branch
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      REF: ${{ github.event.pull_request.head.ref }}
+      DEFAULT: ${{ github.event.repository.default_branch }}
+    steps:
+      - name: Delete the branch
+        run: |
+          case "$REF" in main|published|previews|"$DEFAULT") echo "keeping $REF"; exit 0;; esac
+          if [ "$(gh api "repos/$REPO/branches/$REF" --jq .protected 2>/dev/null)" != "false" ]; then
+            echo "$REF is protected or gone; keeping it"; exit 0
+          fi
+          gh api -X DELETE "repos/$REPO/git/refs/heads/$REF" && echo "deleted $REF"
+
+  previews:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write   # the previews branch only
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+    steps:
+      - name: Remove the previews
+        run: |
+          git init -q pv && cd pv
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
+          for try in 1 2 3; do
+            git fetch -q --depth 1 origin previews || { echo "no previews branch"; exit 0; }
+            git checkout -q -B previews FETCH_HEAD
+            [ -d "pr-$PR" ] || { echo "no previews for #$PR"; exit 0; }
+            git rm -rq "pr-$PR"
+            git commit -q -m "Remove previews of pull request #$PR"
+            git push -q origin HEAD:previews && { echo "removed pr-$PR"; exit 0; }
+            sleep 5
+          done
+          exit 1
