@@ -1,0 +1,18 @@
+{
+  // Themes worker: one route, api.holyarrs.com/addons/themes/*. Counts live in
+  // holyarrs-counter's Counter class (names "themes", "themes-seen"); stats.json is
+  // passed to holyarrs-counter through the STATS service binding.
+  "name": "holyarrs-themes",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "api.holyarrs.com/addons/themes/*", "zone_name": "holyarrs.com" }
+  ],
+  "r2_buckets": [{ "binding": "THEME_FILES", "bucket_name": "holyarrs-themes" }],
+  "services": [{ "binding": "STATS", "service": "holyarrs-counter" }],
+  "durable_objects": {
+    "bindings": [{ "name": "COUNTER", "class_name": "Counter", "script_name": "holyarrs-counter" }]
+  }
+}
