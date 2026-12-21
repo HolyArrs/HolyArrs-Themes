@@ -1,4 +1,5 @@
 name: Report a theme
+type: Bug
 description: A theme looks broken, is hard to read, or won't install.
 body:
   - type: input
