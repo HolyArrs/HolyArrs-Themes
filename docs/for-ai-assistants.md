@@ -38,7 +38,7 @@ Good examples to copy from: https://github.com/HolyArrs/HolyArrs-Themes/tree/mai
 
 1. Write `themes/community/active/<id>/theme.json`, starting from the closest example theme.
 2. Add the files it names to `themes/community/active/<id>/files/`.
-3. Tell the person they can also open it in HolyArrs (**Add-ons › Themes › Import a file**) to see it live, in light and dark.
+3. Tell the person they can also open it in HolyArrs to see it live, in light and dark: in **Add-ons › Themes**, press **+** (**Add a theme**), pick **Import a theme file** and choose `theme.json`. Pictures and video from `files/` don't come along that way; they show in the preview on the pull request.
 
 ## 4. Check it
 

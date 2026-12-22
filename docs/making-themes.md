@@ -6,10 +6,11 @@ How to make a theme and get it listed. For what each key does, see [how themes w
 
 The easiest way is the editor in HolyArrs 1.4.7 or newer:
 
-1. Open **Add-ons › Themes › New theme**.
-2. Change colours, fonts, shape and effects. The page updates as you go.
-3. Check it in light and in dark.
-4. Press **Export** to save the `.holytheme` file.
+1. In **Add-ons › Themes**, press **+** (**Add a theme**) and pick **Make your own**.
+2. Give it a name and press **Create and edit**.
+3. Change colours, fonts, shape and effects. The preview updates as you go.
+4. Check it in light and in dark, then press **Save changes**.
+5. Pick **Share** in the theme's menu and press **Download file** to save the `.holytheme` file.
 
 You can also write `theme.json` by hand. Start from a theme in [themes/](../themes) and keep to [themes/schema.json](../themes/schema.json).
 
