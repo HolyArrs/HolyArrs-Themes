@@ -15,7 +15,13 @@ export default defineConfig({
 	timeout: 600_000,
 	reporter: [['list']],
 	outputDir: '../../frontend/test-results/theme-preview',
-	use: { ...devices['Desktop Chrome'], baseURL: `http://127.0.0.1:${port}`, trace: 'off' },
+	use: {
+		...devices['Desktop Chrome'],
+		baseURL: `http://127.0.0.1:${port}`,
+		trace: 'off',
+		// The full browser instead of the headless shell: it uses a graphics card when there is one, and records much smoother there.
+		channel: 'chromium'
+	},
 	webServer: {
 		command: 'node server.mjs',
 		env: { HOLYARRS_E2E_PORT: port },

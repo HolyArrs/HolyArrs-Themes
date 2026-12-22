@@ -19,7 +19,7 @@ python3 "$work/repo/.github/scripts/build.py" >/dev/null
 mkdir -p "$app/app/tests/theme-preview"
 cp "$here/capture.spec.ts" "$app/app/tests/theme-preview/"
 cp "$here/preview.config.ts" "$app/app/tests/setups/theme-preview.config.ts"
-(cd "$app/app/frontend" && THEME_IDS="$*" PACKS_DIR="$work/repo/list/themes" OUT_DIR="$work/raw" \
+(cd "$app/app/frontend" && THEME_IDS="$*" PACKS_DIR="$work/repo/list/themes" PICTURES_DIR="$here/pictures" OUT_DIR="$work/raw" \
   npx playwright test -c ../tests/setups/theme-preview.config.ts)
 python3 "$here/encode.py" "$work/raw" "$out" "$@"
 rm -rf "$work"

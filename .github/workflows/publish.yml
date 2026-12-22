@@ -34,8 +34,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  # The HolyArrs the previews are made and the list is signed with (release/1.4.0).
-  APP_SHA: 487f1a96c65d5e734e10451baf1a34dfc5eea066
+  # The HolyArrs the previews are made and the list is signed with (1.4.12).
+  APP_SHA: 9695afab75b0ee3eb1b4cf1653a9f6b231693c40
 
 jobs:
   # Renders the merged themes with npm, Playwright and HolyArrs: read-only, no stored token.
