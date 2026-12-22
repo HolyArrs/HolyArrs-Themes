@@ -9,77 +9,88 @@ import { tmp } from '../helpers/data-folder.ts';
 //   <id>-<mode>@2x.png    the same at 2x
 //   <id>-<mode>-frames/   8 s of screencast frames and a concat list for ffmpeg
 // The packs come from PACKS_DIR (list/themes of the themes checkout) and are
-// imported as local packs. Everything on screen is made up here: one name,
-// placeholder posters with public-domain titles, no real people or artwork.
+// imported as local packs. The name and the numbers on screen are made up; the
+// films are public domain, with their pictures from PICTURES_DIR.
 const ids = (process.env.THEME_IDS ?? '').split(/\s+/).filter(Boolean);
 const packs = process.env.PACKS_DIR ?? '';
+const pictures = process.env.PICTURES_DIR ?? '';
+if (!pictures) throw new Error('PICTURES_DIR is not set. capture.sh sets it.');
 const out = process.env.OUT_DIR ?? join(tmp, '..', 'theme-preview-out');
 const W = 1440;
 const H = 900;
 const NAME = 'Maya Brooks';
 const owner = { name: 'mayabrooks', password: 'theme-preview-pw-1' };
 
-const titles: [string, string, string][] = [
-	['Big Buck Bunny', '#468c3c', '#e6c85a'],
-	['Sintel', '#283c6e', '#c8783c'],
-	['Tears of Steel', '#1e2832', '#78aac8'],
-	['Night of the Living Dead', '#19191e', '#96968c'],
-	['The Kid', '#5a4632', '#dcc8aa'],
-	['Metropolis', '#3c321e', '#dcb450'],
-	['Elephants Dream', '#502846', '#e68c5a'],
-	['Nosferatu', '#141e28', '#6e8296']
+const films: [string, number][] = [
+	['A Trip to the Moon', 1902],
+	['The Navigator', 1924],
+	['Way Down East', 1920],
+	['The Phantom of the Opera', 1925],
+	['My Man Godfrey', 1936],
+	['A Star Is Born', 1937],
+	['The Great Train Robbery', 1903],
+	['Meet John Doe', 1941]
 ];
-function hash(s: string) {
-	let h = 0;
-	for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-	return h;
-}
-function esc(s: string) {
-	return s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-}
-// A poster or a wide picture: a gradient, soft circles and the title.
-function art(n: number, wide: boolean) {
-	const [t, a, b] = titles[n % titles.length];
-	const [w, h] = wide ? [1280, 720] : [500, 750];
-	let circles = '';
-	let s = n + 1;
-	const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-	for (let i = 0; i < 6; i++) circles += `<circle cx="${Math.round(rnd() * w)}" cy="${Math.round(rnd() * h)}" r="${Math.round(h / 8 + rnd() * h / 5)}" fill="${b}" opacity="0.35"/>`;
-	const words = t.toUpperCase().split(' ');
-	const lines = t.length > 14 ? [words.slice(0, Math.ceil(words.length / 2)).join(' '), words.slice(Math.ceil(words.length / 2)).join(' ')] : [t.toUpperCase()];
-	const size = Math.round(Math.min(w / (Math.max(...lines.map((l) => l.length)) * 0.68), h / (wide ? 10 : 7)));
-	const y0 = h / 2 - ((lines.length - 1) * size * 1.15) / 2 + size * 0.35;
-	const text = lines.map((l, i) => `<text x="${w / 2}" y="${Math.round(y0 + i * size * 1.15)}" font-size="${size}">${esc(l)}</text>`).join('');
-	return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}" stop-opacity="0.7"/></linearGradient><filter id="f"><feGaussianBlur stdDeviation="${h / 14}"/></filter></defs><rect width="${w}" height="${h}" fill="${a}"/><rect width="${w}" height="${h}" fill="url(#g)"/><g filter="url(#f)">${circles}</g><g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" text-anchor="middle" fill="#faf8f0" stroke="#000" stroke-width="2" paint-order="stroke">${text}</g></svg>`;
-}
+// The app asks for a film's picture as if it came from TMDB; prepare() answers with ours, named after the film.
+const picture = (n: number) => `https://image.tmdb.org/t/p/w1280/${films[n][0].toLowerCase().replaceAll(' ', '-')}.webp`;
 
 async function prepare(c: BrowserContext) {
-	// Every picture from the metadata side becomes a placeholder; title logos are left out.
+	// The films' pictures are ours; title logos and anything else from the metadata side are left out.
+	const ours = new Set(readdirSync(pictures));
 	await c.route('**/api/v1/artwork/**', (r) => {
-		const u = r.request().url();
-		if (/\.png(\?|$)/.test(u)) return r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"/>' });
-		const wide = !/w(92|154|185|342|500)\b/.test(u);
-		return r.fulfill({ contentType: 'image/svg+xml', body: art(hash(u.split('/').pop() ?? ''), wide) });
+		const name = new URL(r.request().url()).pathname.split('/').pop() ?? '';
+		if (ours.has(name)) return r.fulfill({ path: join(pictures, name) });
+		return r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"/>' });
 	});
 	await c.route(/\/api\/v1\/(auth\/me|my\/profile)(\?|$)/, async (r) => {
 		const res = await r.fetch();
 		const body = (await res.text()).replaceAll(owner.name, NAME);
 		await r.fulfill({ response: res, body });
 	});
-	// New & Popular and the Calendar tiles get placeholder art, the same every run.
-	const pic = (n: number, wide: boolean) => `data:image/svg+xml,${encodeURIComponent(art(n, wide))}`;
-	const item = (n: number) => ({ kind: 'movie', tmdb_id: 9100 + n, name: titles[n][0], year: 1960, poster: pic(n, false), backdrop: pic(n, true) });
 	// One morning for every run: the greeting and the dates stay the same. Timers still run.
-	await c.clock.setFixedTime(new Date('2026-06-01T09:30:00'));
-	const today = '2026-06-01';
+	const now = new Date('2026-06-01T09:30:00');
+	await c.clock.setFixedTime(now);
+	const at = (days: number) => new Date(now.getTime() + days * 86_400_000).toISOString();
+	const card = (n: number, days: number, line?: string) => ({ key: `f${n}`, kind: 'movie', title_id: 9100 + n, name: films[n][0], year: films[n][1], line, href: '/', backdrop: picture(n), poster: picture(n), at: at(days) });
+	const ask = (n: number) => ({ id: n, kind: 'movie', tmdb_id: String(9100 + n), name: films[n][0], year: films[n][1], poster: picture(n), state: 'asked', state_label: 'Waiting', asked_by: { id: 2, name: 'Sam' }, asked_at: at(-0.1), people: [] });
+	const item = (n: number) => ({ kind: 'movie', tmdb_id: 9100 + n, name: films[n][0], year: films[n][1], poster: picture(n), backdrop: picture(n) });
+	// The server looks set up and in use: three new films, three on the way, two requests to approve and room on the disk.
+	// Each answer starts from the real one, so what these leave out stays as it is.
+	const answer = (path: string, change: (real: any, url: URL) => object) =>
+		c.route((u) => u.pathname === `/api/v1${path}`, async (r) => {
+			if (r.request().method() !== 'GET') return r.fallback();
+			const real = await (await r.fetch()).json();
+			await r.fulfill({ json: { ...real, ...change(real, new URL(r.request().url())) } });
+		});
+	await answer('/home', () => ({
+		rows: ['attention', 'arrived', 'soon'],
+		arrived: [card(0, -0.1), card(1, -1), card(2, -2)],
+		new_seasons: [],
+		following: [],
+		soon: [card(3, 1, 'Digital release'), card(4, 2, 'Digital release'), card(5, 4, 'Digital release')],
+		library: {
+			movie: { titles: 412, parts: 412, items: 412, on_disk: 398, missing: 14, downloading: 0, size: 3.1e12 },
+			show: { titles: 86, parts: 301, items: 4120, on_disk: 4010, missing: 110, downloading: 0, size: 2.4e12 }
+		}
+	}));
+	await answer('/library-folders', (real) => ({ library_folders: real.library_folders.map((f: object) => ({ ...f, free_space: 2.2e12, health: 'ok', health_reason: '' })) }));
+	await answer('/health', () => ({ ok: true, sources: [{ name: 'Internet Archive', state: 'ok' }], downloaders: [{ name: 'qBittorrent', state: 'ok' }] }));
+	await answer('/health/checks', () => ({ checks: [], worst: 'ok' }));
+	await answer('/asks', (_real, url) => (url.searchParams.get('state') === 'asked' ? { asks: [ask(6), ask(7)], total: 2 } : { asks: [] }));
 	await c.route((u) => u.pathname.endsWith('/explore/new'), (r) =>
-		r.fulfill({ json: { type: 'all', page: 0, more: false, building: false, hero: [item(3)], rail: [{ day: today, items: [4, 1].map((n) => ({ ...item(n), what: 'Premiere', following: false, upcoming: true })) }], rows: [] } })
+		r.fulfill({ json: { type: 'all', page: 0, more: false, building: false, hero: [item(1)], rail: [{ day: '2026-06-01', items: [3, 4].map((n) => ({ ...item(n), what: 'Premiere', following: false, upcoming: true })) }], rows: [] } })
 	);
-	// The side menu folded, as in every preview.
 	await c.addInitScript(() => {
+		// The side menu folded, as in every preview.
 		localStorage.setItem('holyarrs.sidebar', 'collapsed');
 		localStorage.removeItem('holyarrs-theme-v2');
 		localStorage.removeItem('holyarrs-theme');
+		// From 1.4.5 Home's big picture slides on to the next film. Hold it on the first, so only the theme moves.
+		const still = new CSSStyleSheet();
+		// The room HolyArrs keeps for the scrollbar would show as an empty strip down the right side.
+		still.replaceSync(`.slides .bars .on i { animation: none !important; background: linear-gradient(90deg, #fff 60%, rgb(255 255 255 / 30%) 60%) !important; }
+			html, body, * { scrollbar-gutter: auto !important; scrollbar-width: none !important; }`);
+		document.adoptedStyleSheets = [...document.adoptedStyleSheets, still];
 	});
 }
 
@@ -135,7 +146,7 @@ for (const mode of ['light', 'dark'] as const) {
 	});
 }
 
-// 8 seconds of the page as it moves; encode.sh makes the 6 s loop from it.
+// 8 seconds of the page as it moves; encode.py makes the 6 s loop from it.
 async function record(c: BrowserContext, p: Page, dir: string) {
 	const cdp = await c.newCDPSession(p);
 	const frames: { t: number; d: string }[] = [];
@@ -143,7 +154,7 @@ async function record(c: BrowserContext, p: Page, dir: string) {
 		frames.push({ t: f.metadata.timestamp ?? 0, d: f.data });
 		cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {});
 	});
-	await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: W, maxHeight: H, everyNthFrame: 1 });
+	await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 95, maxWidth: W, maxHeight: H, everyNthFrame: 1 });
 	await p.waitForTimeout(8000);
 	await cdp.send('Page.stopScreencast');
 	mkdirSync(dir, { recursive: true });
