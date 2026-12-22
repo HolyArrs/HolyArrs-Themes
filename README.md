@@ -39,19 +39,19 @@ Needs HolyArrs 1.4.7 or newer.
 You don't need a theme. HolyArrs Default is built in and stays there.
 
 1. Run HolyArrs 1.4.7 or newer. Themes work on every install, Windows and macOS included.
-2. Open **Add-ons › Themes › Browse**.
-3. Pick one and press **Install**. Every theme has a light and a dark look, and you can switch between them like you always could.
+2. Open **Add-ons › Themes** in the HolyArrs menu. Only the owner sees it.
+3. Pick one, press **Install**, then **Apply**. Every theme has a light and a dark look, and you can switch between them like you always could.
 
-No internet on your server? Download the theme's `.holytheme` file from [list/themes on the published branch](https://github.com/HolyArrs/HolyArrs-Themes/tree/published/list/themes) and use **Import a file** on the same page.
+No internet on your server? Download the theme's `.theme` file from [list/themes on the published branch](https://github.com/HolyArrs/HolyArrs-Themes/tree/published/list/themes). In **Add-ons › Themes**, press **+** (**Add a theme**), pick **Import a theme file**, choose the file and press **Add theme**. Without internet, HolyArrs can't check it against the signed list, so it asks first: press **Add anyway**.
 
 <details>
 <summary><b>Questions people ask</b></summary>
 
-- **Does a theme change it for everyone?** Each person picks their own in My account. The owner can set the one new people start with.
+- **Does a theme change it for everyone?** Each person picks their own in **Settings › Look & Language**. The owner can set the one new people start with.
 - **How do I go back?** Pick HolyArrs Default. Remove deletes the theme and its pictures.
 - **Can a theme see my library or my settings?** No. A theme is a list of colours and choices. HolyArrs reads it, checks it and ignores anything it doesn't know.
 - **Text is hard to read in a theme?** HolyArrs nudges text colours until they pass a 4.5:1 contrast check, so this should not happen. If it does, [open a report](https://github.com/HolyArrs/HolyArrs-Themes/issues/new?template=report-a-theme.yml).
-- **The video background is too busy?** Turn motion down in the theme's options. HolyArrs also stops it when your system asks for reduced motion.
+- **The video background is too busy?** Set **Motion** to **Reduced** in **Settings › Look & Language**. HolyArrs also stops it when your system asks for reduced motion.
 
 </details>
 
@@ -147,9 +147,11 @@ Every theme is checked on its pull request. When it is merged, it is packed, sig
 <a id="make"></a>
 ## 🛠️ Contributing
 
-The easiest way is the editor in HolyArrs: **Add-ons › Themes › New theme**. Change the colours and options and see the result live, then press **Export** to save the `.holytheme` file. **Share** gives a short code others can paste in.
+The easiest way is the editor in HolyArrs: in **Add-ons › Themes**, press **+** (**Add a theme**) and pick **Make your own**. Change the colours and options, see the result live, then press **Save changes**.
 
-With a coding assistant? Press **Build with AI** in the editor, or paste this prompt into it:
+To share it, pick **Share** in the theme's menu and press **Download file**. You get a `.holytheme` file that others can add with **Import a theme file**.
+
+With a coding assistant? For a theme of your own, press **+** (**Add a theme**) and pick **Build with AI**. To make one for this repo, paste this prompt into it:
 
 ```text
 Read https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/main/docs/for-ai-assistants.md and help me make a HolyArrs theme. My idea: ...
@@ -200,7 +202,7 @@ docs/assets/        the cover and the diagrams
                     and preview on every pull request, and the publish step
 ```
 
-The [`published` branch](https://github.com/HolyArrs/HolyArrs-Themes/tree/published) holds what the publish step makes: `list/` (one `.holytheme` pack per theme, the list and `stats.json`), the cards and gallery pictures, and the downloads badge number.
+The [`published` branch](https://github.com/HolyArrs/HolyArrs-Themes/tree/published) holds what the publish step makes: `list/` (one `.theme` pack per theme, the list and `stats.json`), the cards and gallery pictures, and the downloads badge number.
 
 </details>
 
