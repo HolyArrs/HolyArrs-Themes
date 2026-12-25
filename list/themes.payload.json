@@ -1,6 +1,6 @@
 {
 	"kind": "themes",
-	"counter": 4,
+	"counter": 5,
 	"entries": [
 		{
 			"id": "catppuccin-frappe",
@@ -16,6 +16,14 @@
 			"sha256": "bd94dafa6181120d774c358b953f4c67013bcb5ba3b02555e7ec71dc8c58b4ec",
 			"size": 2217,
 			"name": "Catppuccin Macchiato",
+			"min_app_version": "1.4.0"
+		},
+		{
+			"id": "catppuccin-mocha",
+			"version": "1.0.1",
+			"sha256": "098fc2268349c50c1bc1ce07a3ea2a54855f913456943d31601c7fe764d2ae64",
+			"size": 2205,
+			"name": "Catppuccin Mocha",
 			"min_app_version": "1.4.0"
 		},
 		{
