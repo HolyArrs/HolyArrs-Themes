@@ -1,6 +1,6 @@
 {
 	"kind": "themes",
-	"counter": 3,
+	"counter": 4,
 	"entries": [
 		{
 			"id": "catppuccin-frappe",
@@ -8,6 +8,14 @@
 			"sha256": "cbec526e9fd96ad27f309c8c6fd3c3786d3bcb3018c3a77b2a559cf79c862c83",
 			"size": 2210,
 			"name": "Catppuccin Frappé",
+			"min_app_version": "1.4.0"
+		},
+		{
+			"id": "catppuccin-macchiato",
+			"version": "1.0.1",
+			"sha256": "bd94dafa6181120d774c358b953f4c67013bcb5ba3b02555e7ec71dc8c58b4ec",
+			"size": 2217,
+			"name": "Catppuccin Macchiato",
 			"min_app_version": "1.4.0"
 		},
 		{
