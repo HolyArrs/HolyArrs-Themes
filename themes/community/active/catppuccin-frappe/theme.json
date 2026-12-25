@@ -44,7 +44,7 @@
 		"text-faint": "#949cbb",
 		"accent": "#ca9ee6",
 		"accent-text": "#ca9ee6",
-		"on-accent": "#232634",
+		"on-accent": "#000000",
 		"inverse": "#c6d0f5",
 		"ok": "#a6d189",
 		"wait": "#e5c890",
