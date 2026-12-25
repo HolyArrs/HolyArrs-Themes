@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://api.holyarrs.com/addons/themes/stats.json"><img src="https://img.shields.io/endpoint?style=flat-square&url=https%3A%2F%2Fraw.githubusercontent.com%2FHolyArrs%2FHolyArrs-Themes%2Fpublished%2Fbadges%2Fdownloads.json" alt="downloads"></a>
-  <a href="#list"><img src="https://img.shields.io/badge/themes-5-24292f?style=flat-square" alt="themes: 5"></a>
+  <a href="#list"><img src="https://img.shields.io/badge/themes-8-24292f?style=flat-square" alt="themes: 8"></a>
   <img src="https://img.shields.io/badge/HolyArrs-1.4.7%2B-555?style=flat-square" alt="HolyArrs: 1.4.7+">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-AGPL--3.0-3b82f6?style=flat-square" alt="Licence: AGPL-3.0"></a>
 </p>
@@ -63,7 +63,7 @@ No internet on your server? Download the theme's `.theme` file from [list/themes
 <a href="themes/"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/themes-light-narrow.svg"><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/themes-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/themes-light.svg"><img src="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/themes-dark.svg" width="100%" alt="Themes you can install"></picture></a>
 
 <details>
-<summary><b>See all 5 themes</b></summary>
+<summary><b>See all 8 themes</b></summary>
 
 <a href="themes/"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/themes-more-light-narrow.svg"><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/themes-more-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/themes-more-light.svg"><img src="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/themes-more-dark.svg" width="100%" alt="More themes"></picture></a>
 
@@ -74,14 +74,19 @@ No internet on your server? Download the theme's `.theme` file from [list/themes
 
 <table>
 <tr>
+<td width="50%" align="center"><a href="themes/community/active/catppuccin-frappe"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/catppuccin-frappe-light.webp"><img src="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/catppuccin-frappe-dark.webp" width="100%" alt="Catppuccin Frappé theme"></picture></a><br><b>Catppuccin Frappé</b><br><sub>Soothing pastel Catppuccin colours with a mauve accent.</sub></td>
+<td width="50%" align="center"><a href="themes/community/active/catppuccin-macchiato"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/catppuccin-macchiato-light.webp"><img src="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/catppuccin-macchiato-dark.webp" width="100%" alt="Catppuccin Macchiato theme"></picture></a><br><b>Catppuccin Macchiato</b><br><sub>Soothing pastel Catppuccin colours with a mauve accent.</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center"><a href="themes/community/active/catppuccin-mocha"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/catppuccin-mocha-light.webp"><img src="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/catppuccin-mocha-dark.webp" width="100%" alt="Catppuccin Mocha theme"></picture></a><br><b>Catppuccin Mocha</b><br><sub>Soothing pastel Catppuccin colours with a mauve accent.</sub></td>
 <td width="50%" align="center"><a href="themes/official/active/christmas"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/christmas-light.webp"><img src="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/christmas-dark.webp" width="100%" alt="Christmas theme"></picture></a><br><b>Christmas</b><br><sub>Snow falls over a cosy winter village at night.</sub></td>
+</tr>
+<tr>
 <td width="50%" align="center"><a href="themes/official/active/glass"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/glass-light.webp"><img src="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/glass-dark.webp" width="100%" alt="Glass theme"></picture></a><br><b>Glass</b><br><sub>Frosted see-through panels over a soft blurred backdrop.</sub></td>
-</tr>
-<tr>
 <td width="50%" align="center"><a href="themes/official/active/matrix"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/matrix-light.webp"><img src="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/matrix-dark.webp" width="100%" alt="Matrix theme"></picture></a><br><b>Matrix</b><br><sub>Green code rains down a black screen.</sub></td>
-<td width="50%" align="center"><a href="themes/official/active/ocean"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/ocean-light.webp"><img src="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/ocean-dark.webp" width="100%" alt="Ocean theme"></picture></a><br><b>Ocean</b><br><sub>An underwater aquarium with fish drifting past.</sub></td>
 </tr>
 <tr>
+<td width="50%" align="center"><a href="themes/official/active/ocean"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/ocean-light.webp"><img src="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/ocean-dark.webp" width="100%" alt="Ocean theme"></picture></a><br><b>Ocean</b><br><sub>An underwater aquarium with fish drifting past.</sub></td>
 <td width="50%" align="center"><a href="themes/official/active/retro"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/retro-light.webp"><img src="https://raw.githubusercontent.com/HolyArrs/HolyArrs-Themes/published/assets/cards/retro-dark.webp" width="100%" alt="Retro theme"></picture></a><br><b>Retro</b><br><sub>Old desktop computer style.</sub></td>
 </tr>
 </table>
