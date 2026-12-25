@@ -29,7 +29,10 @@ jobs:
         run: |
           python .github/scripts/check.py
           python .github/scripts/check_test.py
-          python .github/scripts/readme.py --check
+      # A theme's author doesn't touch the README, so a new theme leaves its list
+      # behind until a maintainer updates it after the merge. Said, never failed.
+      - name: See if the README list is behind
+        run: python .github/scripts/readme.py --check || echo "::notice::The README list is updated by a maintainer after the merge."
       # list/ is rebuilt by publish.yml after the merge and kept on the published
       # branch, so a pull request needn't carry it; this shows the packs build. The
       # versions are compared with the published list.
