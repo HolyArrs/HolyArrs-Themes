@@ -31,7 +31,8 @@ def themes():
 
 
 def esc(s):
-    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    """Plain text for the page: one line, and nothing GitHub reads as HTML or Markdown."""
+    return re.sub(r"[^\w .,;:'\u2019-]|_", lambda m: f"&#{ord(m.group())};", " ".join(s.split()))
 
 
 def cell(t):

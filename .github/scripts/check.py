@@ -125,6 +125,14 @@ def check_theme(path):
         v = t.get(key)
         if not isinstance(v, str) or not v.strip() or len(v) > cap:
             say(f"{key} must be text, 1 to {cap} characters")
+    for key in ("name", "author"):
+        v = t.get(key)
+        if isinstance(v, str) and (not v.isprintable() or v != " ".join(v.split())):
+            say(f"{key} must be one line, with no hidden characters and no extra spaces")
+    author = t.get("author")
+    if isinstance(author, str) and path.parents[2].name != "official":
+        if "".join(ch for ch in unicodedata.normalize("NFKC", author).casefold() if ch.isalnum()) == "holyarrs":
+            say("author HolyArrs is only for the themes in themes/official; use your own name")
     name = t.get("name")
     if isinstance(name, str) and written(name) != unicodedata.normalize("NFC", name):
         say(f"name {name!r} should be written like {written(name)!r}")

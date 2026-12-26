@@ -117,7 +117,7 @@ def load(folder, stats, pictures=True):
         authors = [str(t["author"])] if t.get("author") else []
         out.append(dict(id=tid, name=str(t.get("name", tid)), desc=t.get("description", ""), authors=authors,
                         tag=str(t.get("version", "")), downloads=d if isinstance(d, int) else 0,
-                        logo=mark(t) if pictures else "", avatar=avatar("HolyArrs") if authors == ["HolyArrs"] and pictures else ""))
+                        logo=mark(t) if pictures else "", avatar=avatar("HolyArrs") if f.parents[2].name == "official" and pictures else ""))
     return out
 
 

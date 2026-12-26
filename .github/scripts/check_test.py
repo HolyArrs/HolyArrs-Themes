@@ -9,6 +9,7 @@ here = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(here))
 import build  # noqa: E402
 import check  # noqa: E402
+import readme  # noqa: E402
 import site_list  # noqa: E402
 
 failed = 0
@@ -25,14 +26,21 @@ real = sorted(check.themes.glob("*/*/*/theme.json"))
 for p in real:
     expect(p.parent.name, True, check.check_theme(p))
 
+md = readme.esc("[x](http://y) <b> `c` *d*\n\n# e @f https://g")
+expect("the list page shows a name as plain text", True, [md] if set(md) & set("[](<>`*@/\n") else [])
+
 # Retro has no pictures, so a broken copy fails only for what the case breaks.
 base = json.loads((check.themes / "official/active/retro/theme.json").read_text(encoding="utf-8"))
+base["author"] = "Koko"  # the copies are community themes
 tid = base["id"]
 cases = {
     "unknown key": lambda t: t.update(extra=1),
     "bad id": lambda t: t.update(id="Bad Id"),
     "name in capitals": lambda t: t.update(name="KOKO BLUE"),
     "name in small letters": lambda t: t.update(name="koko blue"),
+    "name on two lines": lambda t: t.update(name="Koko\n\n# Blue"),
+    "hidden character in the author": lambda t: t.update(author="Ko\u202eko"),
+    "our name on a community theme": lambda t: t.update(author="Holy Arrs"),
     "long name": lambda t: t.update(name="x" * 41),
     "bad colour": lambda t: t["light"].update(bg="red; }"),
     "unknown colour": lambda t: t["dark"].update(sparkle="#fff"),
