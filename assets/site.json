@@ -1,0 +1,82 @@
+[
+	{
+		"id": "christmas",
+		"name": "Christmas",
+		"author": "HolyArrs",
+		"version": "1.0.1",
+		"description": "Snow falls over a cosy winter village at night. Deep navy with warm red and green, lights glowing in the windows. Best in December.",
+		"size": 542588,
+		"needs": "1.4.7",
+		"full": false
+	},
+	{
+		"id": "glass",
+		"name": "Glass",
+		"author": "HolyArrs",
+		"version": "1.0.0",
+		"description": "Frosted see-through panels over a soft blurred backdrop. Light, airy and modern, with gentle shine on every card.",
+		"size": 50859,
+		"needs": "1.4.7",
+		"full": false
+	},
+	{
+		"id": "matrix",
+		"name": "Matrix",
+		"author": "HolyArrs",
+		"version": "1.0.0",
+		"description": "Green code rains down a black screen. Terminal green text and a hacker feel, straight out of late-90s sci-fi.",
+		"size": 2293,
+		"needs": "1.4.7",
+		"full": false
+	},
+	{
+		"id": "ocean",
+		"name": "Ocean",
+		"author": "HolyArrs",
+		"version": "1.0.0",
+		"description": "An underwater aquarium with fish drifting past. Deep teal and sea blue, calm and slow, like watching a tank.",
+		"size": 2449862,
+		"needs": "1.4.7",
+		"full": false
+	},
+	{
+		"id": "retro",
+		"name": "Retro",
+		"author": "HolyArrs",
+		"version": "1.0.0",
+		"description": "Old desktop computer style. Grey windows, sharp black borders and pixel fonts, like the 90s all over again.",
+		"size": 2166,
+		"needs": "1.4.7",
+		"full": false
+	},
+	{
+		"id": "catppuccin-frappe",
+		"name": "Catppuccin Frappé",
+		"author": "Stanley",
+		"version": "1.0.1",
+		"description": "Soothing pastel Catppuccin colours with a mauve accent. Latte in light mode, Frappé in dark mode. Clean and calm, no effects.",
+		"size": 2210,
+		"needs": "1.4.7",
+		"full": true
+	},
+	{
+		"id": "catppuccin-macchiato",
+		"name": "Catppuccin Macchiato",
+		"author": "Stanley",
+		"version": "1.0.1",
+		"description": "Soothing pastel Catppuccin colours with a mauve accent. Latte in light mode, Macchiato in dark mode. Clean and calm, no effects.",
+		"size": 2217,
+		"needs": "1.4.7",
+		"full": true
+	},
+	{
+		"id": "catppuccin-mocha",
+		"name": "Catppuccin Mocha",
+		"author": "Stanley",
+		"version": "1.0.1",
+		"description": "Soothing pastel Catppuccin colours with a mauve accent. Latte in light mode, Mocha in dark mode. Clean and calm, no effects.",
+		"size": 2205,
+		"needs": "1.4.7",
+		"full": true
+	}
+]
