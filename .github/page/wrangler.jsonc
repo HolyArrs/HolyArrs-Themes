@@ -1,0 +1,13 @@
+{
+  // holyarrs.com/add-ons/themes/: the website's page with the published theme list put in.
+  // Apart from .github/worker/, so nothing here can touch what HolyArrs downloads.
+  // Deployed by hand: npx wrangler deploy (inside .github/page/). A new theme needs no deploy.
+  "name": "holyarrs-themes-page",
+  "account_id": "e8d42c7267f5a78583b3ee8ff7356c37",
+  "main": "page.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "holyarrs.com/add-ons/themes*", "zone_name": "holyarrs.com" }],
+  "services": [{ "binding": "STATS", "service": "holyarrs-counter" }]
+}

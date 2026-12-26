@@ -14,6 +14,7 @@ import json
 import pathlib
 import re
 import sys
+import unicodedata
 
 root = pathlib.Path(__file__).resolve().parents[2]
 themes = root / "themes"
@@ -37,6 +38,22 @@ VERSION_RE = re.compile(r"^\d+\.\d+\.\d+$")
 FIXED = ("type", "shape", "effects")
 TOP = {"format", "id", "name", "author", "version", "description", "contact", "light", "dark", "overrides",
        *FIXED, *schema["sections"]}
+
+
+# Written in capitals in any name.
+CAPITALS = {"AMOLED", "ASCII", "CRT", "HD", "HDR", "II", "III", "IV", "LCARS", "LED", "NASA", "OLED", "RGB", "TV", "UI", "VHS"}
+
+
+def written(name):
+    """A name all in capitals or all in small letters, written as a title: "KOKO BLUE" and "koko blue" are Koko Blue.
+    Every other name stays as its author wrote it."""
+    name = unicodedata.normalize("NFC", name)
+    if not (name.isupper() or name.islower()) or not re.search("[A-Za-z]", name):
+        return name
+    if name.isupper() and " " not in name.strip() and sum(ch.isalpha() for ch in name) <= 4:
+        return name  # one short word, such as NASA
+    word = lambda m: m.group() if m.group() in CAPITALS else m.group()[0].upper() + m.group()[1:].lower()
+    return re.sub(r"(?<![^\W_])[^\W\d_]+(?:['\u2019][^\W\d_]+)*", word, name)
 
 
 def is_num(v):
@@ -108,6 +125,9 @@ def check_theme(path):
         v = t.get(key)
         if not isinstance(v, str) or not v.strip() or len(v) > cap:
             say(f"{key} must be text, 1 to {cap} characters")
+    name = t.get("name")
+    if isinstance(name, str) and written(name) != unicodedata.normalize("NFC", name):
+        say(f"name {name!r} should be written like {written(name)!r}")
     if isinstance(t.get("version"), str) and not VERSION_RE.match(t["version"]):
         say("version must be three numbers, like 1.0.0 (the list and the pack use it)")
     for mode in ("light", "dark"):

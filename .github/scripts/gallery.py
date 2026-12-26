@@ -9,8 +9,8 @@ the first 3 themes and themes-more-{dark,light}.svg with the rest, each with a
 narrow -narrow.svg pair for phones. The pictures hold no outside links (GitHub
 blocks those inside SVG) and no time stamp, so a file only changes when a theme
 or a download count changes. Each theme's mark is drawn from its own dark colours;
-the author's GitHub avatar is fetched once and embedded, or falls back to the
-author's initial.
+our own themes carry the HolyArrs avatar. A theme's author is a name, not a GitHub
+login, so everyone else gets their initial.
 """
 import argparse
 import base64
@@ -117,7 +117,7 @@ def load(folder, stats, pictures=True):
         authors = [str(t["author"])] if t.get("author") else []
         out.append(dict(id=tid, name=str(t.get("name", tid)), desc=t.get("description", ""), authors=authors,
                         tag=str(t.get("version", "")), downloads=d if isinstance(d, int) else 0,
-                        logo=mark(t) if pictures else "", avatar=avatar(authors[0]) if authors and pictures else ""))
+                        logo=mark(t) if pictures else "", avatar=avatar("HolyArrs") if authors == ["HolyArrs"] and pictures else ""))
     return out
 
 
@@ -223,13 +223,10 @@ def svg(items, theme, narrow=False, lead="Themes you can install"):
             rows += [f'<rect x="{pad + 16}" y="{y + 14}" width="30" height="30" fill="{c["accent"]}"/>',
                      f'<text x="{pad + 31}" y="{y + 35}" text-anchor="middle" class="i" fill="{c["on"]}">{x((p["name"] or "?")[0].upper())}</text>']
         nx = pad + 60
-        pt = pixel(name, nx, y + 37, 20, c["text"], used)
-        if pt:
-            rows.append(pt[0])
-            nw = pt[1]
-        else:
-            rows.append(f'<text x="{nx}" y="{y + 37}" class="nm" fill="{c["text"]}">{x(name)}</text>')
-            nw = len(name) * 10
+        # The pixel font has capitals only, so a name is written in normal letters, as its author wrote it. textLength
+        # keeps the version tag next to it whatever font the reader has.
+        nw = sum(17 if ord(ch) > 0x2E80 else 5.5 if ch in " iIjl.,'" else 7.5 if ch in "frt-()" else 15.5 if ch in "mwMW" else 12.5 if ch.isupper() else 10.6 for ch in name)
+        rows.append(f'<text x="{nx}" y="{y + 37}" class="nm" textLength="{nw:.0f}" fill="{c["text"]}">{x(name)}</text>')
         if tag:
             rows += chip("V" + tag if tag[:1].isdigit() else tag, nx + nw + 14, y + 17, c, used)
         for j, ln in enumerate(wrap(p["desc"], per, lines)):

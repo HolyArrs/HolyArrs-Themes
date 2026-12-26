@@ -26,7 +26,7 @@ The source of truth is the schema: https://raw.githubusercontent.com/HolyArrs/Ho
 
 - `theme.json` is at most 8 KB. `format` is `1`.
 - `id`: lowercase letters, numbers and dashes, up to 40 characters, same as the folder name.
-- `name` and `author`: up to 40 characters. `version`: three numbers, like `1.0.0`.
+- `name` and `author`: up to 40 characters. Write the name like a title (`Koko Blue`), not all in capitals or all in small letters. `version`: three numbers, like `1.0.0`.
 - `light` and `dark` each hold a palette. The keys are listed under `palette` in the schema. Colours are `#rrggbb` or `rgb(...)`.
 - `type`, `shape` and `effects` take only the values the schema lists. Ranges are `[min, max, default]`.
 - Text colours (`text`, `text-muted`, `accent-text`) should reach a 4.5:1 contrast on `bg` and `surface-1`.

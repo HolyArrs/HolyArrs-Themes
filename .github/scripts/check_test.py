@@ -9,6 +9,7 @@ here = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(here))
 import build  # noqa: E402
 import check  # noqa: E402
+import site_list  # noqa: E402
 
 failed = 0
 
@@ -30,6 +31,8 @@ tid = base["id"]
 cases = {
     "unknown key": lambda t: t.update(extra=1),
     "bad id": lambda t: t.update(id="Bad Id"),
+    "name in capitals": lambda t: t.update(name="KOKO BLUE"),
+    "name in small letters": lambda t: t.update(name="koko blue"),
     "long name": lambda t: t.update(name="x" * 41),
     "bad colour": lambda t: t["light"].update(bg="red; }"),
     "unknown colour": lambda t: t["dark"].update(sparkle="#fff"),
@@ -43,6 +46,13 @@ cases = {
     "font as a picture": lambda t: t.update(backdrop={"light": {"image": "x.woff2"}}),
     "override not allowed": lambda t: t.update(overrides={"dark": {"backdrop": {}}}),
 }
+for name, want in {"KOKO BLUE": "Koko Blue", "koko blue": "Koko Blue", "MATRIX": "Matrix", "DOOM II": "Doom II", "AMOLED BLACK": "AMOLED Black",
+                   "CATPPUCCIN FRAPPÉ": "Catppuccin Frappé", "DON'T PANIC": "Don't Panic", "BLUE-GREEN": "Blue-Green",
+                   "the wrong one": "The Wrong One", "Koko Blue": "Koko Blue", "Captain The Wrong": "Captain The Wrong",
+                   "OLED": "OLED", "OLED Black": "OLED Black", "Lord of the Rings": "Lord of the Rings", "iPhone": "iPhone",
+                   "AMOLED Black": "AMOLED Black", "Nord v2": "Nord v2", "Vincent van Gogh": "Vincent van Gogh",
+                   "Café del Mar": "Café del Mar", "Sci-fi": "Sci-fi", "თბილისი": "თბილისი", "Theme 2B": "Theme 2B", "80s Neon": "80s Neon", "深海": "深海", "Ночь": "Ночь"}.items():
+    expect(f"{name} is written {want}", True, [] if check.written(name) == want else [check.written(name)])
 home = check.themes / "community/active" / f"zz-test-{tid}"
 test = home / "theme.json"
 home.mkdir()
@@ -84,6 +94,18 @@ try:
     with tempfile.TemporaryDirectory() as tmp:
         listed = pathlib.Path(tmp) / "published.json"
         listed.write_bytes(build.dump(before))
+        # The website's list: ours first, the author from the theme, big pictures only when both are there.
+        pub = pathlib.Path(tmp) / "pub"
+        (pub / "list").mkdir(parents=True)
+        (pub / "assets/previews").mkdir(parents=True)
+        (pub / "list/themes.payload.json").write_bytes(build.dump(before))
+        (pub / "assets/previews/retro-light.webp").write_bytes(b"x")
+        (pub / "assets/previews/ocean-light.webp").write_bytes(b"x")
+        (pub / "assets/previews/ocean-dark.webp").write_bytes(b"x")
+        shown = site_list.entries(pub)
+        expect("website list: every theme", True, [] if len(shown) == len(before["entries"]) else shown)
+        expect("website list: ours first", True, [] if {e["id"] for e in shown[:5]} == {"christmas", "glass", "matrix", "ocean", "retro"} else shown)
+        expect("website list: big pictures", True, [] if [e["id"] for e in shown if e["full"]] == ["ocean"] else shown)
         # Stops before it writes anything to list/.
         expect("build refuses the edit", False, build.main(["--published", str(listed)]))
         expect("nothing built", True, list((build.out / "themes").glob(f"{home.name}-*")))

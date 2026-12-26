@@ -1,7 +1,8 @@
 # Run by hand after a merge: makes the previews for the themes picked, rebuilds
-# list/, the README cards, the gallery pictures and the downloads badge, and pushes
-# them to the published branch (the full photos and loops stay a run artifact, they
-# are too big for git), then signs and uploads the list (the sign job, in the
+# list/, the cards, the README pictures and badges, the list page, and the list and
+# big pictures for holyarrs.com/add-ons/themes/, and pushes them to the published
+# branch (the 2x photos and loops stay a run artifact, they are too big
+# for git), then signs and uploads the list (the sign job, in the
 # theme-signing environment) and checks the live list. Nothing is pushed to main:
 # it only changes through pull requests.
 # Nothing goes live until it is started by hand. Fallback: run it with resign_only
@@ -170,6 +171,19 @@ jobs:
               cp -- "../out/cards/$id-$m.webp" "$cards/"
             done
           done
+          # The big pictures for the themes page on holyarrs.com, with the same care.
+          big=../pub/assets/previews
+          mkdir -p "$big"
+          for id in $IDS $GONE; do
+            rm -f "$big/$id-light.webp" "$big/$id-dark.webp"
+          done
+          for id in $IDS; do
+            for m in light dark; do
+              f=../out/previews/$id-$m.webp
+              [ -f "$f" ] && [ ! -L "$f" ] && [ "$(stat -c %s "$f")" -le 1048576 ] || { echo "no usable big picture for $id-$m"; exit 1; }
+              cp -- "$f" "$big/"
+            done
+          done
           # list/ lives on the published branch: start from it, so the counter and the numbers carry on.
           rm -rf list
           if [ -d ../pub/list ]; then cp -r ../pub/list list; fi
@@ -181,7 +195,8 @@ jobs:
           # The gallery pictures and the downloads badge, with the live download counts when they load.
           curl -fsS --max-time 20 https://api.holyarrs.com/addons/themes/stats.json -o "$RUNNER_TEMP/stats.json" || cp list/stats.json "$RUNNER_TEMP/stats.json"
           python3 .github/scripts/gallery.py --stats "$RUNNER_TEMP/stats.json" --out ../pub/assets
-          python3 .github/scripts/readme.py --badges ../pub/badges --stats "$RUNNER_TEMP/stats.json"
+          python3 .github/scripts/site_list.py ../pub
+          python3 .github/scripts/readme.py ../pub --stats "$RUNNER_TEMP/stats.json"
       - name: Push to the published branch
         id: commit
         env:
@@ -190,7 +205,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd pub
-          git add -A list assets badges
+          git add -A list assets badges README.md
           if ! git diff --cached --quiet; then
             git -c user.name=CoderLuii -c user.email=ship@coderluii.dev commit -q -m "Cards and list from ${GITHUB_SHA}: ${IDS:-}${GONE:+ (removed: $GONE)}"
             url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
