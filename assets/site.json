@@ -53,9 +53,9 @@
 		"id": "catppuccin-frappe",
 		"name": "Catppuccin Frappé",
 		"author": "Stanley",
-		"version": "1.0.1",
+		"version": "1.0.2",
 		"description": "Soothing pastel Catppuccin colours with a mauve accent. Latte in light mode, Frappé in dark mode. Clean and calm, no effects.",
-		"size": 2210,
+		"size": 2241,
 		"needs": "1.4.7",
 		"full": true
 	},
@@ -63,9 +63,9 @@
 		"id": "catppuccin-macchiato",
 		"name": "Catppuccin Macchiato",
 		"author": "Stanley",
-		"version": "1.0.1",
+		"version": "1.0.2",
 		"description": "Soothing pastel Catppuccin colours with a mauve accent. Latte in light mode, Macchiato in dark mode. Clean and calm, no effects.",
-		"size": 2217,
+		"size": 2248,
 		"needs": "1.4.7",
 		"full": true
 	},
@@ -73,9 +73,9 @@
 		"id": "catppuccin-mocha",
 		"name": "Catppuccin Mocha",
 		"author": "Stanley",
-		"version": "1.0.1",
+		"version": "1.0.2",
 		"description": "Soothing pastel Catppuccin colours with a mauve accent. Latte in light mode, Mocha in dark mode. Clean and calm, no effects.",
-		"size": 2205,
+		"size": 2236,
 		"needs": "1.4.7",
 		"full": true
 	}

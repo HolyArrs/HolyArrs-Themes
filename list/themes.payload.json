@@ -1,28 +1,28 @@
 {
 	"kind": "themes",
-	"counter": 5,
+	"counter": 6,
 	"entries": [
 		{
 			"id": "catppuccin-frappe",
-			"version": "1.0.1",
-			"sha256": "cbec526e9fd96ad27f309c8c6fd3c3786d3bcb3018c3a77b2a559cf79c862c83",
-			"size": 2210,
+			"version": "1.0.2",
+			"sha256": "a48fd045531f4a02850f2ce4d453840aeaec72dcc3a84de19f1da40fed16d6ba",
+			"size": 2241,
 			"name": "Catppuccin Frappé",
 			"min_app_version": "1.4.0"
 		},
 		{
 			"id": "catppuccin-macchiato",
-			"version": "1.0.1",
-			"sha256": "bd94dafa6181120d774c358b953f4c67013bcb5ba3b02555e7ec71dc8c58b4ec",
-			"size": 2217,
+			"version": "1.0.2",
+			"sha256": "3ee094e7126308d08dd3c7c9618b6ddbf3529ecec652c855b63d6cbe96ad6718",
+			"size": 2248,
 			"name": "Catppuccin Macchiato",
 			"min_app_version": "1.4.0"
 		},
 		{
 			"id": "catppuccin-mocha",
-			"version": "1.0.1",
-			"sha256": "098fc2268349c50c1bc1ce07a3ea2a54855f913456943d31601c7fe764d2ae64",
-			"size": 2205,
+			"version": "1.0.2",
+			"sha256": "a5531702fa61dfe8298da8ddfbfde01b7b351e6bd00ab01ca44cd734eb11410e",
+			"size": 2236,
 			"name": "Catppuccin Mocha",
 			"min_app_version": "1.4.0"
 		},
