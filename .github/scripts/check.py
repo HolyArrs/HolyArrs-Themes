@@ -34,9 +34,13 @@ CARD_CAP = 32 * KB
 COLOUR_RE = re.compile(r"^(#[0-9a-fA-F]{3,8}|(rgb|hsl)a?\([^()]{1,60}\))$")
 ASSET_RE = re.compile(r"^([a-z0-9][a-z0-9-]{0,31}/)?[a-z0-9][a-z0-9_-]{0,63}\.([a-z0-9]{2,5})$")
 DIR_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,31}/$")
+GITHUB_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}")
+CONTACT_RE = re.compile(r"https://\S+|[^\s@]+@[^\s@]+\.[^\s@]+")
+# Our address, site and GitHub page (HolyArrs view.ts theirContact).
+OURS_RE = re.compile(r"(@|//)([^/]*\.)?holyarrs\.com\.?([/:?#]|$)|//(www\.)?github\.com/holyarrs([/?#]|$)", re.I)
 VERSION_RE = re.compile(r"^\d+\.\d+\.\d+$")
 FIXED = ("type", "shape", "effects")
-TOP = {"format", "id", "name", "author", "version", "description", "contact", "light", "dark", "overrides",
+TOP = {"format", "id", "name", "author", "version", "description", "github", "contact", "light", "dark", "overrides",
        *FIXED, *schema["sections"]}
 
 
@@ -133,6 +137,13 @@ def check_theme(path):
     if isinstance(author, str) and path.parents[2].name != "official":
         if "".join(ch for ch in unicodedata.normalize("NFKC", author).casefold() if ch.isalnum()) == "holyarrs":
             say("author HolyArrs is only for the themes in themes/official; use your own name")
+        github = t.get("github")
+        if "github" in t and (not isinstance(github, str) or not GITHUB_RE.fullmatch(github) or github.casefold() == "holyarrs"):
+            say("github must be your GitHub name, without @ or a link; your name on the theme opens that profile")
+        if OURS_RE.search(str(t.get("contact", ""))):
+            say("contact must be your own, not one of HolyArrs")
+    if "contact" in t and not (isinstance(t["contact"], str) and len(t["contact"]) <= 200 and CONTACT_RE.fullmatch(t["contact"])):
+        say("contact must be an email or an https link, up to 200 characters")
     name = t.get("name")
     if isinstance(name, str) and written(name) != unicodedata.normalize("NFC", name):
         say(f"name {name!r} should be written like {written(name)!r}")

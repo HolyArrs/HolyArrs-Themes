@@ -3,7 +3,8 @@
 	"id": "catppuccin-frappe",
 	"name": "Catppuccin Frappé",
 	"author": "Stanley",
-	"version": "1.0.1",
+	"github": "stanleykinkelaar",
+	"version": "1.0.2",
 	"description": "Soothing pastel Catppuccin colours with a mauve accent. Latte in light mode, Frappé in dark mode. Clean and calm, no effects.",
 	"light": {
 		"bg": "#e6e9ef",

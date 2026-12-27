@@ -3,6 +3,8 @@
 - Id:
 - Name:
 - Version:
+- GitHub name in `github` (your own; your name on the theme links to it):
+- Email in `contact`, if you want one shown to everyone:
 - Pictures or video:
 
 ## Checklist

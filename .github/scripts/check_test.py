@@ -31,7 +31,7 @@ expect("the list page shows a name as plain text", True, [md] if set(md) & set("
 
 # Retro has no pictures, so a broken copy fails only for what the case breaks.
 base = json.loads((check.themes / "official/active/retro/theme.json").read_text(encoding="utf-8"))
-base["author"] = "Koko"  # the copies are community themes
+base["author"], base["github"] = "Koko", "koko"  # the copies are community themes
 tid = base["id"]
 cases = {
     "unknown key": lambda t: t.update(extra=1),
@@ -40,6 +40,11 @@ cases = {
     "name in small letters": lambda t: t.update(name="koko blue"),
     "name on two lines": lambda t: t.update(name="Koko\n\n# Blue"),
     "hidden character in the author": lambda t: t.update(author="Ko\u202eko"),
+    "a link instead of a GitHub name": lambda t: t.update(github="https://github.com/koko"),
+    "our GitHub name on a community theme": lambda t: t.update(github="HolyArrs"),
+    "our email on a community theme": lambda t: t.update(contact="support@holyarrs.com"),
+    "our site on a community theme": lambda t: t.update(contact="https://holyarrs.com/x"),
+    "a contact that is neither email nor link": lambda t: t.update(contact="call me"),
     "our name on a community theme": lambda t: t.update(author="Holy Arrs"),
     "long name": lambda t: t.update(name="x" * 41),
     "bad colour": lambda t: t["light"].update(bg="red; }"),

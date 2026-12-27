@@ -26,7 +26,7 @@ def themes():
         desc = " ".join(str(t.get("description", "")).split())
         first = re.split(r"(?<=[.!?])\s", desc, maxsplit=1)[0]
         out.append({"id": f.parent.name, "path": f.parent.relative_to(root).as_posix(), "name": str(t.get("name", f.parent.name)),
-                    "author": str(t.get("author", "")), "version": str(t.get("version", "")), "blurb": first})
+                    "author": str(t.get("author", "")), "github": str(t.get("github", "")), "version": str(t.get("version", "")), "blurb": first})
     return out
 
 
@@ -36,11 +36,14 @@ def esc(s):
 
 
 def cell(t):
+    by = esc(t["author"])
+    if re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}", t["github"]):
+        by = f'<a href="https://github.com/{t["github"]}">{by}</a>'
     c = f"assets/cards/{t['id']}"
     return (f'<td width="50%" align="center"><a href="{MAIN}/tree/main/{t["path"]}"><picture>'
             f'<source media="(prefers-color-scheme: light)" srcset="{c}-light.webp">'
             f'<img src="{c}-dark.webp" width="100%" alt="{esc(t["name"])} theme"></picture></a>'
-            f'<br><b>{esc(t["name"])}</b> {esc(t["version"])}<br>by {esc(t["author"])}<br><sub>{esc(t["blurb"])}</sub></td>')
+            f'<br><b>{esc(t["name"])}</b> {esc(t["version"])}<br>by {by}<br><sub>{esc(t["blurb"])}</sub></td>')
 
 
 def page(ts):

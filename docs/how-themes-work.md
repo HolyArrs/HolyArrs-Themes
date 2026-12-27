@@ -27,6 +27,8 @@ Every key and every allowed value is in [themes/schema.json](../themes/schema.js
 | `name`, `author` | Up to 40 characters each. Write the name like a title, such as `Koko Blue`, not all in capitals or all in small letters. |
 | `version` | Three numbers, like `1.0.0`. |
 | `description` | One or two short sentences. The first sentence is shown in this repo's list of themes. |
+| `github` | Your GitHub name, without @. Your name on the theme opens your profile. |
+| `contact` | An email or an https link, if you want people to be able to reach you. It shows as Contact, for everyone to see. |
 | `light`, `dark` | A colour palette each: background, panels, lines, text, accent, status colours and the logo colours. |
 | `type` | Heading font from a fixed list, weight, capitals and letter spacing. |
 | `shape` | Corner radius, border width, shadow and control style. |

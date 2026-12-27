@@ -18,7 +18,7 @@ You can also write `theme.json` by hand. Start from a theme in [themes/](../them
 
 1. Fork this repo.
 2. Make a folder `themes/community/active/<id>/`. The id is lowercase letters, numbers and dashes, up to 40 characters.
-3. Put your `theme.json` in it. Its `id` must match the folder name. `version` starts at `1.0.0`.
+3. Put your `theme.json` in it. Its `id` must match the folder name. `version` starts at `1.0.0`. Add `github` with your GitHub name, and `contact` with an email if you want people to be able to write to you.
 4. Put pictures, video and other files in `themes/community/active/<id>/files/`, with the names your `theme.json` uses.
 
 ## 3. Check it
