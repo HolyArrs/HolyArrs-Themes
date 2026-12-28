@@ -1,0 +1,120 @@
+{
+	"format": 1,
+	"id": "shinjuku-84",
+	"name": "Shinjuku 84",
+	"author": "Baptiste",
+	"github": "baptiste-gislot",
+	"version": "1.0.0",
+	"description": "Neon signs over a wet Tokyo street in 1984. Hot pink and cyan on midnight blue in the dark, a pastel dawn in the light.",
+	"light": {
+		"bg": "#e6e7f4",
+		"surface-1": "#f7f7fd",
+		"surface-2": "#ebebf7",
+		"surface-3": "#dcddef",
+		"line": "rgb(42 46 92 / 13%)",
+		"line-strong": "rgb(42 46 92 / 26%)",
+		"text": "#23264a",
+		"text-muted": "#4b5080",
+		"text-faint": "#5c618f",
+		"accent": "#c4268a",
+		"accent-text": "#a81c75",
+		"on-accent": "#ffffff",
+		"inverse": "#23264a",
+		"ok": "#17694f",
+		"wait": "#855000",
+		"fail": "#b5203c",
+		"info": "#0c6286",
+		"scrim": "rgb(30 32 66 / 42%)",
+		"logo-red": "#c4268a",
+		"logo-grey": "#55585e",
+		"logo-base": "#1c1d21",
+		"logo-star": "#ffffff",
+		"logo-edge": "rgb(58 61 68 / 0%)",
+		"logo-ring": "#c4268a",
+		"logo-track": "rgb(75 80 128 / 30%)"
+	},
+	"dark": {
+		"bg": "#11121e",
+		"surface-1": "#1a1b2c",
+		"surface-2": "#24263c",
+		"surface-3": "#30334f",
+		"line": "rgb(192 202 245 / 11%)",
+		"line-strong": "rgb(192 202 245 / 23%)",
+		"text": "#dfe4ff",
+		"text-muted": "#a5afd9",
+		"text-faint": "#8f99c4",
+		"accent": "#ff6ac8",
+		"accent-text": "#ff8ad4",
+		"on-accent": "#000000",
+		"inverse": "#dfe4ff",
+		"ok": "#73e0c0",
+		"wait": "#ffcb6b",
+		"fail": "#ff7f8f",
+		"info": "#5fdcf5",
+		"scrim": "rgb(8 8 18 / 62%)",
+		"logo-red": "#ff6ac8",
+		"logo-grey": "#55585e",
+		"logo-base": "#1c1d21",
+		"logo-star": "#ffffff",
+		"logo-edge": "#3a3d44",
+		"logo-ring": "#ff6ac8",
+		"logo-track": "rgb(165 175 217 / 30%)"
+	},
+	"type": {
+		"display": "chakra",
+		"ui": "geist",
+		"weight": 700,
+		"uppercase": false,
+		"tracking": 0.01
+	},
+	"shape": {
+		"radius": 6,
+		"border": 1,
+		"shadow": "soft",
+		"controls": "modern"
+	},
+	"effects": {
+		"glass": true,
+		"glow": true,
+		"pattern": "none",
+		"motion": "normal",
+		"particles": "rain",
+		"amount": 40,
+		"logo": "none",
+		"size": 1,
+		"speed": 1,
+		"tint": "own"
+	},
+	"decor": {
+		"iconTiles": "accent",
+		"pickedStyle": "tint",
+		"shelfHalo": true
+	},
+	"surface": {
+		"bar": 52,
+		"sidebar": 50,
+		"veil": "off"
+	},
+	"backdrop": {
+		"light": {
+			"image": "light.webp",
+			"phoneImage": "light-phone.webp",
+			"card": "light-card.webp",
+			"anchor": "50% 50%",
+			"wash": 58,
+			"washMid": 34,
+			"washMidAt": 55,
+			"washEnd": 50
+		},
+		"dark": {
+			"image": "dark.webp",
+			"phoneImage": "dark-phone.webp",
+			"card": "dark-card.webp",
+			"anchor": "50% 50%",
+			"wash": 46,
+			"washMid": 22,
+			"washMidAt": 55,
+			"washEnd": 40
+		}
+	}
+}
