@@ -100,20 +100,20 @@
 			"phoneImage": "light-phone.webp",
 			"card": "light-card.webp",
 			"anchor": "50% 50%",
-			"wash": 40,
-			"washMid": 30,
+			"wash": 58,
+			"washMid": 52,
 			"washMidAt": 55,
-			"washEnd": 40
+			"washEnd": 58
 		},
 		"dark": {
 			"image": "dark.webp",
 			"phoneImage": "dark-phone.webp",
 			"card": "dark-card.webp",
 			"anchor": "50% 50%",
-			"wash": 30,
-			"washMid": 18,
+			"wash": 66,
+			"washMid": 62,
 			"washMidAt": 55,
-			"washEnd": 40
+			"washEnd": 72
 		}
 	},
 	"particles": {
