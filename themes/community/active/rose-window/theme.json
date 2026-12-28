@@ -1,0 +1,129 @@
+{
+	"format": 1,
+	"id": "rose-window",
+	"name": "Rose Window",
+	"author": "Baptiste",
+	"github": "baptiste-gislot",
+	"version": "1.0.0",
+	"description": "A cathedral rose window. Coloured light falls through a dark nave at night, and lands on warm limestone by day.",
+	"light": {
+		"bg": "#f1ebde",
+		"surface-1": "#fcf9f2",
+		"surface-2": "#f1eadc",
+		"surface-3": "#e4dbc9",
+		"line": "rgb(58 44 22 / 13%)",
+		"line-strong": "rgb(58 44 22 / 27%)",
+		"text": "#241d2e",
+		"text-muted": "#574d58",
+		"text-faint": "#675c66",
+		"accent": "#1f46b4",
+		"accent-text": "#1b3fa6",
+		"on-accent": "#ffffff",
+		"inverse": "#241d2e",
+		"ok": "#17654a",
+		"wait": "#875000",
+		"fail": "#a8142f",
+		"info": "#5a3bb0",
+		"scrim": "rgb(30 22 32 / 42%)",
+		"logo-red": "#b3163a",
+		"logo-grey": "#55585e",
+		"logo-base": "#1c1d21",
+		"logo-star": "#ffffff",
+		"logo-edge": "rgb(58 61 68 / 0%)",
+		"logo-ring": "#b3163a",
+		"logo-track": "rgb(87 77 88 / 30%)"
+	},
+	"dark": {
+		"bg": "#0b0d18",
+		"surface-1": "#141729",
+		"surface-2": "#1d2138",
+		"surface-3": "#292e4b",
+		"line": "rgb(238 226 200 / 11%)",
+		"line-strong": "rgb(238 226 200 / 23%)",
+		"text": "#f3ecdc",
+		"text-muted": "#b9b3b4",
+		"text-faint": "#a19b9f",
+		"accent": "#f2b542",
+		"accent-text": "#f7c463",
+		"on-accent": "#000000",
+		"inverse": "#f3ecdc",
+		"ok": "#58cfa2",
+		"wait": "#ff9f5e",
+		"fail": "#ff7488",
+		"info": "#86aaff",
+		"scrim": "rgb(5 6 14 / 62%)",
+		"logo-red": "#e02a4a",
+		"logo-grey": "#55585e",
+		"logo-base": "#1c1d21",
+		"logo-star": "#ffffff",
+		"logo-edge": "#3a3d44",
+		"logo-ring": "#e02a4a",
+		"logo-track": "rgb(185 179 180 / 30%)"
+	},
+	"type": {
+		"display": "serif",
+		"ui": "geist",
+		"weight": 400,
+		"uppercase": false,
+		"tracking": -0.01
+	},
+	"shape": {
+		"radius": 10,
+		"border": 1,
+		"shadow": "soft",
+		"controls": "modern"
+	},
+	"effects": {
+		"glass": true,
+		"glow": false,
+		"pattern": "none",
+		"motion": "calm",
+		"particles": "orbs",
+		"amount": 40,
+		"logo": "none",
+		"size": 1,
+		"speed": 1,
+		"tint": "own"
+	},
+	"decor": {
+		"iconTiles": "accent",
+		"pickedStyle": "tint"
+	},
+	"surface": {
+		"bar": 50,
+		"sidebar": 48,
+		"veil": "off"
+	},
+	"backdrop": {
+		"light": {
+			"image": "light.webp",
+			"phoneImage": "light-phone.webp",
+			"card": "light-card.webp",
+			"anchor": "50% 50%",
+			"wash": 40,
+			"washMid": 30,
+			"washMidAt": 55,
+			"washEnd": 40
+		},
+		"dark": {
+			"image": "dark.webp",
+			"phoneImage": "dark-phone.webp",
+			"card": "dark-card.webp",
+			"anchor": "50% 50%",
+			"wash": 30,
+			"washMid": 18,
+			"washMidAt": 55,
+			"washEnd": 40
+		}
+	},
+	"particles": {
+		"orbMix": 18
+	},
+	"overrides": {
+		"light": {
+			"particles": {
+				"orbMix": 14
+			}
+		}
+	}
+}
