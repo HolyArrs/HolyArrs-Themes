@@ -78,5 +78,15 @@
 		"size": 2236,
 		"needs": "1.4.7",
 		"full": true
+	},
+	{
+		"id": "rose-window",
+		"name": "Rose Window",
+		"author": "Baptiste",
+		"version": "1.0.0",
+		"description": "A cathedral rose window. Coloured light falls through a dark nave at night, and lands on warm limestone by day.",
+		"size": 456652,
+		"needs": "1.4.7",
+		"full": true
 	}
 ]

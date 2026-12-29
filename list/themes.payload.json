@@ -1,6 +1,6 @@
 {
 	"kind": "themes",
-	"counter": 6,
+	"counter": 7,
 	"entries": [
 		{
 			"id": "catppuccin-frappe",
@@ -64,6 +64,14 @@
 			"sha256": "2aa1aa28378802a430e1a42b41913035672af7a3b5b32e4672ee176a20caa8fc",
 			"size": 2166,
 			"name": "Retro",
+			"min_app_version": "1.4.0"
+		},
+		{
+			"id": "rose-window",
+			"version": "1.0.0",
+			"sha256": "2e7a39921bdf4ca842f085c38c81cdb42d39be9b8fd374fe962b22cc0950bea9",
+			"size": 456652,
+			"name": "Rose Window",
 			"min_app_version": "1.4.0"
 		}
 	]
