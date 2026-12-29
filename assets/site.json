@@ -97,6 +97,6 @@
 		"description": "Neon signs over a wet Tokyo street in 1984. Hot pink and cyan on midnight blue in the dark, a pastel dawn in the light.",
 		"size": 510404,
 		"needs": "1.4.7",
-		"full": false
+		"full": true
 	}
 ]
