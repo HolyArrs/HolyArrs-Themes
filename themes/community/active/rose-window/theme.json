@@ -4,7 +4,7 @@
 	"name": "Rose Window",
 	"author": "Baptiste",
 	"github": "baptiste-gislot",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"description": "A cathedral rose window. Coloured light falls through a dark nave at night, and lands on warm limestone by day.",
 	"light": {
 		"bg": "#f1ebde",
