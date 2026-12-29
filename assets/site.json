@@ -83,10 +83,20 @@
 		"id": "rose-window",
 		"name": "Rose Window",
 		"author": "Baptiste",
-		"version": "1.0.0",
+		"version": "1.1.0",
 		"description": "A cathedral rose window. Coloured light falls through a dark nave at night, and lands on warm limestone by day.",
-		"size": 456652,
+		"size": 594256,
 		"needs": "1.4.7",
 		"full": true
+	},
+	{
+		"id": "shinjuku-84",
+		"name": "Shinjuku 84",
+		"author": "Baptiste",
+		"version": "1.0.0",
+		"description": "Neon signs over a wet Tokyo street in 1984. Hot pink and cyan on midnight blue in the dark, a pastel dawn in the light.",
+		"size": 510404,
+		"needs": "1.4.7",
+		"full": false
 	}
 ]

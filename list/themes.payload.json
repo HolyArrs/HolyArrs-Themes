@@ -1,6 +1,6 @@
 {
 	"kind": "themes",
-	"counter": 7,
+	"counter": 8,
 	"entries": [
 		{
 			"id": "catppuccin-frappe",
@@ -68,10 +68,18 @@
 		},
 		{
 			"id": "rose-window",
-			"version": "1.0.0",
-			"sha256": "2e7a39921bdf4ca842f085c38c81cdb42d39be9b8fd374fe962b22cc0950bea9",
-			"size": 456652,
+			"version": "1.1.0",
+			"sha256": "bb2865b5d47963d25421fa47b0af5ac79edfbf9539ff4477474794cc69c488b7",
+			"size": 594256,
 			"name": "Rose Window",
+			"min_app_version": "1.4.0"
+		},
+		{
+			"id": "shinjuku-84",
+			"version": "1.0.0",
+			"sha256": "c8235cda1b845ac3bfe8037ec5789add510e788cb86339fec26c56f4fceaf088",
+			"size": 510404,
+			"name": "Shinjuku 84",
 			"min_app_version": "1.4.0"
 		}
 	]
