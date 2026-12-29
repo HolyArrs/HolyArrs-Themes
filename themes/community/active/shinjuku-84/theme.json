@@ -78,8 +78,8 @@
 		"glow": true,
 		"pattern": "none",
 		"motion": "normal",
-		"particles": "rain",
-		"amount": 40,
+		"particles": "none",
+		"amount": 20,
 		"logo": "none",
 		"size": 1,
 		"speed": 1,
@@ -101,18 +101,18 @@
 			"phoneImage": "light-phone.webp",
 			"card": "light-card.webp",
 			"anchor": "50% 50%",
-			"wash": 58,
-			"washMid": 34,
-			"washMidAt": 55,
-			"washEnd": 50
+			"wash": 72,
+			"washMid": 48,
+			"washMidAt": 45,
+			"washEnd": 56
 		},
 		"dark": {
 			"image": "dark.webp",
 			"phoneImage": "dark-phone.webp",
 			"card": "dark-card.webp",
 			"anchor": "50% 50%",
-			"wash": 46,
-			"washMid": 22,
+			"wash": 58,
+			"washMid": 30,
 			"washMidAt": 55,
 			"washEnd": 40
 		}
