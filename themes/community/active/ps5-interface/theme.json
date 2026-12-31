@@ -1,0 +1,149 @@
+{
+	"format": 1,
+	"id": "ps5-interface",
+	"name": "PS5 Interface",
+	"author": "frogskywater",
+	"github": "FrogSkyWater",
+	"version": "1.0.0",
+	"description": "A PS5-inspired look. Drifting gold dust, soft light beams and dark glass at night, the white and blue of the console by day.",
+	"light": {
+		"bg": "#edf1f7",
+		"surface-1": "rgb(255 255 255 / 74%)",
+		"surface-2": "rgb(255 255 255 / 58%)",
+		"surface-3": "rgb(214 223 236 / 70%)",
+		"line": "rgb(20 34 66 / 11%)",
+		"line-strong": "rgb(20 34 66 / 42%)",
+		"text": "#12151c",
+		"text-muted": "#454c5c",
+		"text-faint": "#5c6475",
+		"accent": "#0070d1",
+		"accent-text": "#005cb0",
+		"on-accent": "#ffffff",
+		"inverse": "#12151c",
+		"ok": "#0f7a4d",
+		"wait": "#8a5600",
+		"fail": "#c4203c",
+		"info": "#0069a8",
+		"scrim": "rgb(12 16 28 / 38%)",
+		"logo-red": "#0070d1",
+		"logo-grey": "#55585e",
+		"logo-base": "#1c1d21",
+		"logo-star": "#ffffff",
+		"logo-edge": "rgb(58 61 68 / 0%)",
+		"logo-ring": "#0070d1",
+		"logo-track": "rgb(69 76 92 / 30%)"
+	},
+	"dark": {
+		"bg": "#05060e",
+		"surface-1": "rgb(24 27 38 / 62%)",
+		"surface-2": "rgb(255 255 255 / 10%)",
+		"surface-3": "rgb(255 255 255 / 17%)",
+		"line": "rgb(255 255 255 / 10%)",
+		"line-strong": "rgb(255 255 255 / 42%)",
+		"text": "#ffffff",
+		"text-muted": "#bcc1cd",
+		"text-faint": "#a3a9b8",
+		"accent": "#0d75d8",
+		"accent-text": "#6db8ff",
+		"on-accent": "#ffffff",
+		"inverse": "#ffffff",
+		"ok": "#4fd6a0",
+		"wait": "#f2bd6b",
+		"fail": "#ff6f86",
+		"info": "#5cc0ff",
+		"scrim": "rgb(3 4 10 / 58%)",
+		"logo-red": "#2f95f5",
+		"logo-grey": "#55585e",
+		"logo-base": "#1c1d21",
+		"logo-star": "#ffffff",
+		"logo-edge": "#3a3d44",
+		"logo-ring": "#2f95f5",
+		"logo-track": "rgb(188 193 205 / 30%)"
+	},
+	"type": {
+		"display": "geist",
+		"ui": "geist",
+		"weight": 400,
+		"uppercase": false,
+		"tracking": -0.01
+	},
+	"shape": {
+		"radius": 16,
+		"border": 1,
+		"shadow": "soft",
+		"controls": "modern"
+	},
+	"effects": {
+		"glass": true,
+		"glow": false,
+		"pattern": "none",
+		"motion": "calm",
+		"particles": "none",
+		"amount": 50,
+		"logo": "none",
+		"size": 1,
+		"speed": 1,
+		"tint": "own"
+	},
+	"decor": {
+		"iconTiles": "accent",
+		"pickedStyle": "tint"
+	},
+	"surface": {
+		"sheen": 6,
+		"barSheen": 5,
+		"rim": 20,
+		"shadow": "#000000",
+		"drop": 36,
+		"dropY": 12,
+		"dropBlur": 40,
+		"lift": 44,
+		"liftNear": 24,
+		"floatingBars": true,
+		"floatBar": 52,
+		"ring": 9
+	},
+	"backdrop": {
+		"light": {
+			"image": "light.webp",
+			"phoneImage": "light-phone.webp",
+			"video": "light.mp4",
+			"card": "light-card.webp",
+			"anchor": "50% 50%",
+			"wash": 10,
+			"washMid": 0,
+			"washMidAt": 40,
+			"washEnd": 15,
+			"minimal": "hide"
+		},
+		"dark": {
+			"image": "dark.webp",
+			"phoneImage": "dark-phone.webp",
+			"video": "dark.mp4",
+			"card": "dark-card.webp",
+			"anchor": "50% 50%",
+			"wash": 10,
+			"washMid": 0,
+			"washMidAt": 40,
+			"washEnd": 20,
+			"minimal": "hide"
+		}
+	},
+	"overrides": {
+		"light": {
+			"surface": {
+				"sheen": 45,
+				"barSheen": 50,
+				"rim": 95,
+				"shadow": "#1a2a55",
+				"drop": 11,
+				"dropY": 10,
+				"dropBlur": 34,
+				"lift": 15,
+				"liftNear": 7,
+				"floatBar": 58,
+				"ring": 75
+			}
+		}
+	}
+}
