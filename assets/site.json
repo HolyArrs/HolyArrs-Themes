@@ -93,9 +93,9 @@
 		"id": "shinjuku-84",
 		"name": "Shinjuku 84",
 		"author": "Baptiste",
-		"version": "1.0.0",
+		"version": "1.0.1",
 		"description": "Neon signs over a wet Tokyo street in 1984. Hot pink and cyan on midnight blue in the dark, a pastel dawn in the light.",
-		"size": 510404,
+		"size": 548296,
 		"needs": "1.4.7",
 		"full": true
 	}

@@ -21,7 +21,7 @@
 </tr>
 <tr>
 <td width="50%" align="center"><a href="https://github.com/HolyArrs/HolyArrs-Themes/tree/main/themes/community/active/rose-window"><picture><source media="(prefers-color-scheme: light)" srcset="assets/cards/rose-window-light.webp"><img src="assets/cards/rose-window-dark.webp" width="100%" alt="Rose Window theme"></picture></a><br><b>Rose Window</b> 1.1.0<br>by <a href="https://github.com/baptiste-gislot">Baptiste</a><br><sub>A cathedral rose window.</sub></td>
-<td width="50%" align="center"><a href="https://github.com/HolyArrs/HolyArrs-Themes/tree/main/themes/community/active/shinjuku-84"><picture><source media="(prefers-color-scheme: light)" srcset="assets/cards/shinjuku-84-light.webp"><img src="assets/cards/shinjuku-84-dark.webp" width="100%" alt="Shinjuku 84 theme"></picture></a><br><b>Shinjuku 84</b> 1.0.0<br>by <a href="https://github.com/baptiste-gislot">Baptiste</a><br><sub>Neon signs over a wet Tokyo street in 1984.</sub></td>
+<td width="50%" align="center"><a href="https://github.com/HolyArrs/HolyArrs-Themes/tree/main/themes/community/active/shinjuku-84"><picture><source media="(prefers-color-scheme: light)" srcset="assets/cards/shinjuku-84-light.webp"><img src="assets/cards/shinjuku-84-dark.webp" width="100%" alt="Shinjuku 84 theme"></picture></a><br><b>Shinjuku 84</b> 1.0.1<br>by <a href="https://github.com/baptiste-gislot">Baptiste</a><br><sub>Neon signs over a wet Tokyo street in 1984.</sub></td>
 </tr>
 </table>
 
