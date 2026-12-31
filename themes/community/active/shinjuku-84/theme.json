@@ -41,8 +41,8 @@
 		"line": "rgb(192 202 245 / 11%)",
 		"line-strong": "rgb(192 202 245 / 23%)",
 		"text": "#dfe4ff",
-		"text-muted": "#a5afd9",
-		"text-faint": "#8f99c4",
+		"text-muted": "#bfc7ee",
+		"text-faint": "#aeb8e2",
 		"accent": "#ff6ac8",
 		"accent-text": "#ff8ad4",
 		"on-accent": "#000000",
@@ -111,10 +111,10 @@
 			"phoneImage": "dark-phone.webp",
 			"card": "dark-card.webp",
 			"anchor": "50% 50%",
-			"wash": 72,
-			"washMid": 64,
+			"wash": 58,
+			"washMid": 54,
 			"washMidAt": 55,
-			"washEnd": 68
+			"washEnd": 58
 		}
 	}
 }
