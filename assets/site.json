@@ -50,6 +50,16 @@
 		"full": false
 	},
 	{
+		"id": "bnb",
+		"name": "BnB",
+		"author": "frogskywater",
+		"version": "1.0.0",
+		"description": "Clean white canvas with a warm coral accent, near-black text and soft rounded corners. Inspired by the Airbnb design system, with a matching dark mode.",
+		"size": 2113,
+		"needs": "1.4.7",
+		"full": true
+	},
+	{
 		"id": "catppuccin-frappe",
 		"name": "Catppuccin Frappé",
 		"author": "Stanley",

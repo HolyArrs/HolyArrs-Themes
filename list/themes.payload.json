@@ -1,7 +1,15 @@
 {
 	"kind": "themes",
-	"counter": 9,
+	"counter": 10,
 	"entries": [
+		{
+			"id": "bnb",
+			"version": "1.0.0",
+			"sha256": "13e76509e02b1c0a9733fdce58758c53b088e6983ad413b9cc82b4eb5eb5865e",
+			"size": 2113,
+			"name": "BnB",
+			"min_app_version": "1.4.0"
+		},
 		{
 			"id": "catppuccin-frappe",
 			"version": "1.0.2",
