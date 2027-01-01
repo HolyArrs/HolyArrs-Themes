@@ -1,7 +1,15 @@
 {
 	"kind": "themes",
-	"counter": 10,
+	"counter": 11,
 	"entries": [
+		{
+			"id": "blue-spheres",
+			"version": "1.0.0",
+			"sha256": "689bd16b0c7c0a2708ecf6faab76bf9844ac92f1ed901fe185bc3aa93ba29a91",
+			"size": 3115109,
+			"name": "Blue Spheres",
+			"min_app_version": "1.4.0"
+		},
 		{
 			"id": "bnb",
 			"version": "1.0.0",

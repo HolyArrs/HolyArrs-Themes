@@ -50,6 +50,16 @@
 		"full": false
 	},
 	{
+		"id": "blue-spheres",
+		"name": "Blue Spheres",
+		"author": "frogskywater",
+		"version": "1.0.0",
+		"description": "Blue spheres drifting through deep blue, like a 90s console menu. Best in dark mode. In light mode they float over a grey tiled wall.",
+		"size": 3115109,
+		"needs": "1.4.7",
+		"full": true
+	},
+	{
 		"id": "bnb",
 		"name": "BnB",
 		"author": "frogskywater",
