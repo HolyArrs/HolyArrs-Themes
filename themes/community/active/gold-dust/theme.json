@@ -1,11 +1,11 @@
 {
 	"format": 1,
-	"id": "ps5-interface",
-	"name": "PS5 Interface",
+	"id": "gold-dust",
+	"name": "Gold Dust",
 	"author": "frogskywater",
 	"github": "FrogSkyWater",
 	"version": "1.0.0",
-	"description": "A PS5-inspired look. Drifting gold dust, soft light beams and dark glass at night, the white and blue of the console by day.",
+	"description": "Drifting gold dust, soft light beams and dark glass at night, white and blue by day.",
 	"light": {
 		"bg": "#edf1f7",
 		"surface-1": "rgb(255 255 255 / 74%)",
