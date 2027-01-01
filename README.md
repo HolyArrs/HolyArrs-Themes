@@ -1,6 +1,6 @@
 # Themes you can install
 
-12 themes. Install one in HolyArrs under **Add-ons** > **Themes**, or see them on [holyarrs.com](https://holyarrs.com/add-ons/themes/).
+13 themes. Install one in HolyArrs under **Add-ons** > **Themes**, or see them on [holyarrs.com](https://holyarrs.com/add-ons/themes/).
 
 <table>
 <tr>
@@ -17,14 +17,17 @@
 </tr>
 <tr>
 <td width="50%" align="center"><a href="https://github.com/HolyArrs/HolyArrs-Themes/tree/main/themes/official/active/glass"><picture><source media="(prefers-color-scheme: light)" srcset="assets/cards/glass-light.webp"><img src="assets/cards/glass-dark.webp" width="100%" alt="Glass theme"></picture></a><br><b>Glass</b> 1.0.0<br>by HolyArrs<br><sub>Frosted see-through panels over a soft blurred backdrop.</sub></td>
+<td width="50%" align="center"><a href="https://github.com/HolyArrs/HolyArrs-Themes/tree/main/themes/community/active/gold-dust"><picture><source media="(prefers-color-scheme: light)" srcset="assets/cards/gold-dust-light.webp"><img src="assets/cards/gold-dust-dark.webp" width="100%" alt="Gold Dust theme"></picture></a><br><b>Gold Dust</b> 1.0.0<br>by <a href="https://github.com/FrogSkyWater">frogskywater</a><br><sub>Drifting gold dust, soft light beams and dark glass at night, white and blue by day.</sub></td>
+</tr>
+<tr>
 <td width="50%" align="center"><a href="https://github.com/HolyArrs/HolyArrs-Themes/tree/main/themes/official/active/matrix"><picture><source media="(prefers-color-scheme: light)" srcset="assets/cards/matrix-light.webp"><img src="assets/cards/matrix-dark.webp" width="100%" alt="Matrix theme"></picture></a><br><b>Matrix</b> 1.0.0<br>by HolyArrs<br><sub>Green code rains down a black screen.</sub></td>
-</tr>
-<tr>
 <td width="50%" align="center"><a href="https://github.com/HolyArrs/HolyArrs-Themes/tree/main/themes/official/active/ocean"><picture><source media="(prefers-color-scheme: light)" srcset="assets/cards/ocean-light.webp"><img src="assets/cards/ocean-dark.webp" width="100%" alt="Ocean theme"></picture></a><br><b>Ocean</b> 1.0.0<br>by HolyArrs<br><sub>An underwater aquarium with fish drifting past.</sub></td>
-<td width="50%" align="center"><a href="https://github.com/HolyArrs/HolyArrs-Themes/tree/main/themes/official/active/retro"><picture><source media="(prefers-color-scheme: light)" srcset="assets/cards/retro-light.webp"><img src="assets/cards/retro-dark.webp" width="100%" alt="Retro theme"></picture></a><br><b>Retro</b> 1.0.0<br>by HolyArrs<br><sub>Old desktop computer style.</sub></td>
 </tr>
 <tr>
+<td width="50%" align="center"><a href="https://github.com/HolyArrs/HolyArrs-Themes/tree/main/themes/official/active/retro"><picture><source media="(prefers-color-scheme: light)" srcset="assets/cards/retro-light.webp"><img src="assets/cards/retro-dark.webp" width="100%" alt="Retro theme"></picture></a><br><b>Retro</b> 1.0.0<br>by HolyArrs<br><sub>Old desktop computer style.</sub></td>
 <td width="50%" align="center"><a href="https://github.com/HolyArrs/HolyArrs-Themes/tree/main/themes/community/active/rose-window"><picture><source media="(prefers-color-scheme: light)" srcset="assets/cards/rose-window-light.webp"><img src="assets/cards/rose-window-dark.webp" width="100%" alt="Rose Window theme"></picture></a><br><b>Rose Window</b> 1.1.0<br>by <a href="https://github.com/baptiste-gislot">Baptiste</a><br><sub>A cathedral rose window.</sub></td>
+</tr>
+<tr>
 <td width="50%" align="center"><a href="https://github.com/HolyArrs/HolyArrs-Themes/tree/main/themes/community/active/shinjuku-84"><picture><source media="(prefers-color-scheme: light)" srcset="assets/cards/shinjuku-84-light.webp"><img src="assets/cards/shinjuku-84-dark.webp" width="100%" alt="Shinjuku 84 theme"></picture></a><br><b>Shinjuku 84</b> 1.0.1<br>by <a href="https://github.com/baptiste-gislot">Baptiste</a><br><sub>Neon signs over a wet Tokyo street in 1984.</sub></td>
 </tr>
 </table>

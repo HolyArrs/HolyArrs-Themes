@@ -100,6 +100,16 @@
 		"full": true
 	},
 	{
+		"id": "gold-dust",
+		"name": "Gold Dust",
+		"author": "frogskywater",
+		"version": "1.0.0",
+		"description": "Drifting gold dust, soft light beams and dark glass at night, white and blue by day.",
+		"size": 1379909,
+		"needs": "1.4.7",
+		"full": true
+	},
+	{
 		"id": "rose-window",
 		"name": "Rose Window",
 		"author": "Baptiste",

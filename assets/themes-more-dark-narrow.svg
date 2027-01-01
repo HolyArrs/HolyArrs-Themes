@@ -1,17 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 1485" width="440" height="1485" role="img" aria-label="Themes you can install: Catppuccin Macchiato by Stanley, version 1.0.2; Catppuccin Mocha by Stanley, version 1.0.2; Christmas by HolyArrs, version 1.0.1; Glass by HolyArrs, version 1.0.0; Matrix by HolyArrs, version 1.0.0; Ocean by HolyArrs, version 1.0.0; Retro by HolyArrs, version 1.0.0; Rose Window by Baptiste, version 1.1.0; Shinjuku 84 by Baptiste, version 1.0.1">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 1646" width="440" height="1646" role="img" aria-label="Themes you can install: Catppuccin Macchiato by Stanley, version 1.0.2; Catppuccin Mocha by Stanley, version 1.0.2; Christmas by HolyArrs, version 1.0.1; Glass by HolyArrs, version 1.0.0; Gold Dust by frogskywater, version 1.0.0; Matrix by HolyArrs, version 1.0.0; Ocean by HolyArrs, version 1.0.0; Retro by HolyArrs, version 1.0.0; Rose Window by Baptiste, version 1.1.0; Shinjuku 84 by Baptiste, version 1.0.1">
 <style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,"Noto Sans",Ubuntu,sans-serif}.nm{font-size:19px;font-weight:600}.d{font-size:16px}.v{font-size:13px;font-weight:700}.i{font-size:15px;font-weight:700}@media (prefers-reduced-motion:no-preference){.r{animation:in .3s steps(3,end) backwards}}@keyframes in{from{opacity:.4;transform:translateY(6px)}}</style>
 <defs><path id="p46" d="M10 0H1.7V-16.7H10Z"/><path id="p48" d="M10 -4.2Q10 -6 8.9 -7.2Q7.7 -8.3 5.8 -8.3H1.7V-75H5.8Q7.7 -75 8.9 -76.1Q10 -77.3 10 -79.2V-83.3H43.3V-79.2Q43.3 -77.3 44.5 -76.1Q45.6 -75 47.5 -75H51.7V-8.3H47.5Q45.6 -8.3 44.5 -7.2Q43.3 -6 43.3 -4.2V0H10ZM10 -12.5Q10 -10.6 11.1 -9.5Q12.3 -8.3 14.2 -8.3H39.2Q41 -8.3 42.2 -9.5Q43.3 -10.6 43.3 -12.5V-70.8Q43.3 -72.7 42.2 -73.9Q41 -75 39.2 -75H14.2Q12.3 -75 11.1 -73.9Q10 -72.7 10 -70.8Z"/><path id="p49" d="M18.3 -62.5Q18.3 -64.4 17.2 -65.5Q16 -66.7 14.2 -66.7Q12.3 -66.7 11.1 -65.5Q10 -64.4 10 -62.5V-58.3H1.7V-66.7H5.8Q7.7 -66.7 8.9 -67.8Q10 -69 10 -70.8V-75H14.2Q16 -75 17.2 -76.1Q18.3 -77.3 18.3 -79.2V-83.3H26.7V0H18.3Z"/><path id="p50" d="M43.3 -79.2Q43.3 -77.3 44.5 -76.1Q45.6 -75 47.5 -75H51.7V-50H47.5Q45.6 -50 44.5 -48.9Q43.3 -47.7 43.3 -45.8V-41.7H39.2Q37.3 -41.7 36.1 -40.5Q35 -39.4 35 -37.5V-33.3H22.5Q20.6 -33.3 19.5 -32.2Q18.3 -31 18.3 -29.2V-25H14.2Q12.3 -25 11.1 -23.9Q10 -22.7 10 -20.8V-12.5Q10 -10.6 11.1 -9.5Q12.3 -8.3 14.2 -8.3H51.7V0H1.7V-25H5.8Q7.7 -25 8.9 -26.1Q10 -27.3 10 -29.2V-33.3H14.2Q16 -33.3 17.2 -34.5Q18.3 -35.6 18.3 -37.5V-41.7H30.8Q32.7 -41.7 33.9 -42.8Q35 -44 35 -45.8V-50H39.2Q41 -50 42.2 -51.1Q43.3 -52.3 43.3 -54.2V-70.8Q43.3 -72.7 42.2 -73.9Q41 -75 39.2 -75H14.2Q12.3 -75 11.1 -73.9Q10 -72.7 10 -70.8V-58.3H1.7V-75H5.8Q7.7 -75 8.9 -76.1Q10 -77.3 10 -79.2V-83.3H43.3Z"/><path id="p86" d="M26.7 -20.8Q26.7 -19 27.8 -17.8Q29 -16.7 30.8 -16.7Q32.7 -16.7 33.9 -17.8Q35 -19 35 -20.8V-41.7H39.2Q41 -41.7 42.2 -42.8Q43.3 -44 43.3 -45.8V-66.7H47.5Q49.4 -66.7 50.5 -67.8Q51.7 -69 51.7 -70.8V-83.3H60V-66.7H55.8Q54 -66.7 52.8 -65.5Q51.7 -64.4 51.7 -62.5V-41.7H47.5Q45.6 -41.7 44.5 -40.5Q43.3 -39.4 43.3 -37.5V-16.7H39.2Q37.3 -16.7 36.1 -15.5Q35 -14.4 35 -12.5V0H26.7V-12.5Q26.7 -14.4 25.5 -15.5Q24.4 -16.7 22.5 -16.7H18.3V-37.5Q18.3 -39.4 17.2 -40.5Q16 -41.7 14.2 -41.7H10V-62.5Q10 -64.4 8.9 -65.5Q7.7 -66.7 5.8 -66.7H1.7V-83.3H10V-70.8Q10 -69 11.1 -67.8Q12.3 -66.7 14.2 -66.7H18.3V-45.8Q18.3 -44 19.5 -42.8Q20.6 -41.7 22.5 -41.7H26.7Z"/><pattern id="dt" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0h2v2H0zM2 2h2v2H2z" fill="#2C3135" fill-opacity=".8"/></pattern><pattern id="sl" width="3" height="3" patternUnits="userSpaceOnUse"><rect y="2" width="3" height="1" fill="#000000" fill-opacity=".22"/></pattern><radialGradient id="v" cx=".5" cy=".45" r=".75"><stop offset=".5" stop-color="#16181B" stop-opacity="0"/><stop offset="1" stop-color="#16181B" stop-opacity=".9"/></radialGradient><filter id="gr" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.2 0 0 0 -1"/><feComposite in="SourceGraphic" operator="in"/></filter></defs>
-<rect width="440" height="1485" rx="6" fill="#1C1F22"/>
-<rect width="440" height="1485" rx="6" fill="url(#dt)"/>
-<rect width="440" height="1485" rx="6" fill="url(#v)"/>
-<rect width="440" height="1485" rx="6" fill="url(#sl)"/>
-<rect width="440" height="1485" rx="6" fill="#EDEDEA" filter="url(#gr)" opacity=".09"/>
+<rect width="440" height="1646" rx="6" fill="#1C1F22"/>
+<rect width="440" height="1646" rx="6" fill="url(#dt)"/>
+<rect width="440" height="1646" rx="6" fill="url(#v)"/>
+<rect width="440" height="1646" rx="6" fill="url(#sl)"/>
+<rect width="440" height="1646" rx="6" fill="#EDEDEA" filter="url(#gr)" opacity=".09"/>
 <path transform="translate(79 5) scale(2)" d="M3 0h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1z" fill="#3A4045" shape-rendering="crispEdges"/>
 <path transform="translate(207 5) scale(2)" d="M3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM3 1h1v1h-1zM6 1h1v1h-1zM3 2h1v1h-1zM6 2h1v1h-1zM3 3h1v1h-1zM6 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1z" fill="#3A4045" shape-rendering="crispEdges"/>
 <path transform="translate(356 5) scale(2)" d="M0 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM0 4h1v1h-1z" fill="#3A4045" shape-rendering="crispEdges"/>
-<path transform="translate(40 1466) scale(2)" d="M0 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM0 4h1v1h-1z" fill="#3A4045" shape-rendering="crispEdges"/>
-<path transform="translate(246 1466) scale(2)" d="M1 0h1v1h-1zM5 0h1v1h-1zM2 1h1v1h-1zM4 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM0 3h1v1h-1zM6 3h1v1h-1zM0 4h1v1h-1zM6 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1z" fill="#3A4045" shape-rendering="crispEdges"/>
-<path transform="translate(396 1466) scale(2)" d="M3 0h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1z" fill="#3A4045" shape-rendering="crispEdges"/>
+<path transform="translate(40 1627) scale(2)" d="M0 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM0 4h1v1h-1z" fill="#3A4045" shape-rendering="crispEdges"/>
+<path transform="translate(246 1627) scale(2)" d="M1 0h1v1h-1zM5 0h1v1h-1zM2 1h1v1h-1zM4 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM0 3h1v1h-1zM6 3h1v1h-1zM0 4h1v1h-1zM6 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1z" fill="#3A4045" shape-rendering="crispEdges"/>
+<path transform="translate(396 1627) scale(2)" d="M3 0h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1z" fill="#3A4045" shape-rendering="crispEdges"/>
 <g class="r" style="animation-delay:0ms">
 <rect x="28" y="28" width="388" height="145" fill="#E5483C"/>
 <rect x="24.75" y="24.75" width="386.5" height="143.5" fill="#25292D" stroke="#EDEDEA" stroke-width="1.5"/>
@@ -24,7 +24,7 @@
 <text x="42" y="94" class="d" fill="#B8BCC1">Soothing pastel Catppuccin colours with a</text>
 <text x="42" y="115" class="d" fill="#B8BCC1">mauve accent. Latte in light mode, Macchiato</text>
 <text x="42" y="136" class="d" fill="#B8BCC1">in dark mode. Clean and calm, no effects.</text>
-<text x="42" y="153" class="d" fill="#EDEDEA">by Stanley · 312 downloads</text>
+<text x="42" y="153" class="d" fill="#EDEDEA">by Stanley · 315 downloads</text>
 </g>
 <g class="r" style="animation-delay:80ms">
 <rect x="28" y="189" width="388" height="145" fill="#E5483C"/>
@@ -38,7 +38,7 @@
 <text x="42" y="255" class="d" fill="#B8BCC1">Soothing pastel Catppuccin colours with a</text>
 <text x="42" y="276" class="d" fill="#B8BCC1">mauve accent. Latte in light mode, Mocha in</text>
 <text x="42" y="297" class="d" fill="#B8BCC1">dark mode. Clean and calm, no effects.</text>
-<text x="42" y="314" class="d" fill="#EDEDEA">by Stanley · 308 downloads</text>
+<text x="42" y="314" class="d" fill="#EDEDEA">by Stanley · 311 downloads</text>
 </g>
 <g class="r" style="animation-delay:160ms">
 <rect x="28" y="350" width="388" height="145" fill="#E5483C"/>
@@ -52,7 +52,7 @@
 <text x="42" y="416" class="d" fill="#B8BCC1">Snow falls over a cosy winter village at</text>
 <text x="42" y="437" class="d" fill="#B8BCC1">night. Deep navy with warm red and green,</text>
 <text x="42" y="458" class="d" fill="#B8BCC1">lights glowing in the windows. Best in Decemb…</text>
-<text x="42" y="475" class="d" fill="#EDEDEA">by HolyArrs · 961 downloads</text>
+<text x="42" y="475" class="d" fill="#EDEDEA">by HolyArrs · 964 downloads</text>
 </g>
 <g class="r" style="animation-delay:240ms">
 <rect x="28" y="511" width="388" height="145" fill="#E5483C"/>
@@ -66,76 +66,89 @@
 <text x="42" y="577" class="d" fill="#B8BCC1">Frosted see-through panels over a soft blurred</text>
 <text x="42" y="598" class="d" fill="#B8BCC1">backdrop. Light, airy and modern, with gentle</text>
 <text x="42" y="619" class="d" fill="#B8BCC1">shine on every card.</text>
-<text x="42" y="636" class="d" fill="#EDEDEA">by HolyArrs · 972 downloads</text>
+<text x="42" y="636" class="d" fill="#EDEDEA">by HolyArrs · 980 downloads</text>
 </g>
 <g class="r" style="animation-delay:320ms">
 <rect x="28" y="672" width="388" height="145" fill="#E5483C"/>
 <rect x="24.75" y="668.75" width="386.5" height="143.5" fill="#25292D" stroke="#EDEDEA" stroke-width="1.5"/>
 <rect x="39.5" y="681.5" width="31" height="31" fill="#16181B" stroke="#EDEDEA"/>
-<image x="42" y="684" width="26" height="26" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNiAyNiI+PHJlY3Qgd2lkdGg9IjI2IiBoZWlnaHQ9IjI2IiBmaWxsPSIjMDAwNTAwIi8+PHJlY3QgeD0iNyIgeT0iNyIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyIiBmaWxsPSIjMzRhMDVhIi8+PC9zdmc+"/>
-<text x="84" y="705" class="nm" textLength="57" fill="#EDEDEA">Matrix</text>
-<rect x="158" y="688" width="55" height="22" fill="#EDEDEA"/>
-<rect x="155" y="685" width="55" height="22" fill="#E5483C"/>
-<g fill="#FFFFFF"><use href="#p86" transform="translate(163.2 701.0) scale(0.13)"/><use href="#p49" transform="translate(173.3 701.0) scale(0.13)"/><use href="#p46" transform="translate(179.1 701.0) scale(0.13)"/><use href="#p48" transform="translate(182.7 701.0) scale(0.13)"/><use href="#p46" transform="translate(191.7 701.0) scale(0.13)"/><use href="#p48" transform="translate(195.3 701.0) scale(0.13)"/></g>
-<text x="42" y="738" class="d" fill="#B8BCC1">Green code rains down a black screen. Terminal</text>
-<text x="42" y="759" class="d" fill="#B8BCC1">green text and a hacker feel, straight out of</text>
-<text x="42" y="780" class="d" fill="#B8BCC1">late-90s sci-fi.</text>
-<text x="42" y="797" class="d" fill="#EDEDEA">by HolyArrs · 950 downloads</text>
+<image x="42" y="684" width="26" height="26" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNiAyNiI+PHJlY3Qgd2lkdGg9IjI2IiBoZWlnaHQ9IjI2IiBmaWxsPSIjMDUwNjBlIi8+PHJlY3QgeD0iNyIgeT0iNyIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyIiBmaWxsPSIjMGQ3NWQ4Ii8+PC9zdmc+"/>
+<text x="84" y="705" class="nm" textLength="86" fill="#EDEDEA">Gold Dust</text>
+<rect x="187" y="688" width="55" height="22" fill="#EDEDEA"/>
+<rect x="184" y="685" width="55" height="22" fill="#E5483C"/>
+<g fill="#FFFFFF"><use href="#p86" transform="translate(191.9 701.0) scale(0.13)"/><use href="#p49" transform="translate(202.0 701.0) scale(0.13)"/><use href="#p46" transform="translate(207.8 701.0) scale(0.13)"/><use href="#p48" transform="translate(211.4 701.0) scale(0.13)"/><use href="#p46" transform="translate(220.4 701.0) scale(0.13)"/><use href="#p48" transform="translate(224.0 701.0) scale(0.13)"/></g>
+<text x="42" y="738" class="d" fill="#B8BCC1">Drifting gold dust, soft light beams and dark</text>
+<text x="42" y="759" class="d" fill="#B8BCC1">glass at night, white and blue by day.</text>
+<text x="42" y="797" class="d" fill="#EDEDEA">by frogskywater</text>
 </g>
 <g class="r" style="animation-delay:400ms">
 <rect x="28" y="833" width="388" height="145" fill="#E5483C"/>
 <rect x="24.75" y="829.75" width="386.5" height="143.5" fill="#25292D" stroke="#EDEDEA" stroke-width="1.5"/>
 <rect x="39.5" y="842.5" width="31" height="31" fill="#16181B" stroke="#EDEDEA"/>
-<image x="42" y="845" width="26" height="26" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNiAyNiI+PHJlY3Qgd2lkdGg9IjI2IiBoZWlnaHQ9IjI2IiBmaWxsPSIjMDIxYTFmIi8+PHJlY3QgeD0iNyIgeT0iNyIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyIiBmaWxsPSIjMmJkNGM4Ii8+PC9zdmc+"/>
-<text x="84" y="866" class="nm" textLength="55" fill="#EDEDEA">Ocean</text>
-<rect x="156" y="849" width="55" height="22" fill="#EDEDEA"/>
-<rect x="153" y="846" width="55" height="22" fill="#E5483C"/>
-<g fill="#FFFFFF"><use href="#p86" transform="translate(160.9 862.0) scale(0.13)"/><use href="#p49" transform="translate(171.0 862.0) scale(0.13)"/><use href="#p46" transform="translate(176.8 862.0) scale(0.13)"/><use href="#p48" transform="translate(180.4 862.0) scale(0.13)"/><use href="#p46" transform="translate(189.4 862.0) scale(0.13)"/><use href="#p48" transform="translate(193.0 862.0) scale(0.13)"/></g>
-<text x="42" y="899" class="d" fill="#B8BCC1">An underwater aquarium with fish drifting</text>
-<text x="42" y="920" class="d" fill="#B8BCC1">past. Deep teal and sea blue, calm and slow,</text>
-<text x="42" y="941" class="d" fill="#B8BCC1">like watching a tank.</text>
-<text x="42" y="958" class="d" fill="#EDEDEA">by HolyArrs · 950 downloads</text>
+<image x="42" y="845" width="26" height="26" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNiAyNiI+PHJlY3Qgd2lkdGg9IjI2IiBoZWlnaHQ9IjI2IiBmaWxsPSIjMDAwNTAwIi8+PHJlY3QgeD0iNyIgeT0iNyIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyIiBmaWxsPSIjMzRhMDVhIi8+PC9zdmc+"/>
+<text x="84" y="866" class="nm" textLength="57" fill="#EDEDEA">Matrix</text>
+<rect x="158" y="849" width="55" height="22" fill="#EDEDEA"/>
+<rect x="155" y="846" width="55" height="22" fill="#E5483C"/>
+<g fill="#FFFFFF"><use href="#p86" transform="translate(163.2 862.0) scale(0.13)"/><use href="#p49" transform="translate(173.3 862.0) scale(0.13)"/><use href="#p46" transform="translate(179.1 862.0) scale(0.13)"/><use href="#p48" transform="translate(182.7 862.0) scale(0.13)"/><use href="#p46" transform="translate(191.7 862.0) scale(0.13)"/><use href="#p48" transform="translate(195.3 862.0) scale(0.13)"/></g>
+<text x="42" y="899" class="d" fill="#B8BCC1">Green code rains down a black screen. Terminal</text>
+<text x="42" y="920" class="d" fill="#B8BCC1">green text and a hacker feel, straight out of</text>
+<text x="42" y="941" class="d" fill="#B8BCC1">late-90s sci-fi.</text>
+<text x="42" y="958" class="d" fill="#EDEDEA">by HolyArrs · 954 downloads</text>
 </g>
 <g class="r" style="animation-delay:480ms">
 <rect x="28" y="994" width="388" height="145" fill="#E5483C"/>
 <rect x="24.75" y="990.75" width="386.5" height="143.5" fill="#25292D" stroke="#EDEDEA" stroke-width="1.5"/>
 <rect x="39.5" y="1003.5" width="31" height="31" fill="#16181B" stroke="#EDEDEA"/>
-<image x="42" y="1006" width="26" height="26" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNiAyNiI+PHJlY3Qgd2lkdGg9IjI2IiBoZWlnaHQ9IjI2IiBmaWxsPSIjMjAyMzI2Ii8+PHJlY3QgeD0iNyIgeT0iNyIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyIiBmaWxsPSIjZDIyZjI1Ii8+PC9zdmc+"/>
-<text x="84" y="1027" class="nm" textLength="49" fill="#EDEDEA">Retro</text>
-<rect x="150" y="1010" width="55" height="22" fill="#EDEDEA"/>
-<rect x="147" y="1007" width="55" height="22" fill="#E5483C"/>
-<g fill="#FFFFFF"><use href="#p86" transform="translate(154.7 1023.0) scale(0.13)"/><use href="#p49" transform="translate(164.8 1023.0) scale(0.13)"/><use href="#p46" transform="translate(170.6 1023.0) scale(0.13)"/><use href="#p48" transform="translate(174.2 1023.0) scale(0.13)"/><use href="#p46" transform="translate(183.2 1023.0) scale(0.13)"/><use href="#p48" transform="translate(186.8 1023.0) scale(0.13)"/></g>
-<text x="42" y="1060" class="d" fill="#B8BCC1">Old desktop computer style. Grey windows,</text>
-<text x="42" y="1081" class="d" fill="#B8BCC1">sharp black borders and pixel fonts, like the</text>
-<text x="42" y="1102" class="d" fill="#B8BCC1">90s all over again.</text>
-<text x="42" y="1119" class="d" fill="#EDEDEA">by HolyArrs · 958 downloads</text>
+<image x="42" y="1006" width="26" height="26" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNiAyNiI+PHJlY3Qgd2lkdGg9IjI2IiBoZWlnaHQ9IjI2IiBmaWxsPSIjMDIxYTFmIi8+PHJlY3QgeD0iNyIgeT0iNyIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyIiBmaWxsPSIjMmJkNGM4Ii8+PC9zdmc+"/>
+<text x="84" y="1027" class="nm" textLength="55" fill="#EDEDEA">Ocean</text>
+<rect x="156" y="1010" width="55" height="22" fill="#EDEDEA"/>
+<rect x="153" y="1007" width="55" height="22" fill="#E5483C"/>
+<g fill="#FFFFFF"><use href="#p86" transform="translate(160.9 1023.0) scale(0.13)"/><use href="#p49" transform="translate(171.0 1023.0) scale(0.13)"/><use href="#p46" transform="translate(176.8 1023.0) scale(0.13)"/><use href="#p48" transform="translate(180.4 1023.0) scale(0.13)"/><use href="#p46" transform="translate(189.4 1023.0) scale(0.13)"/><use href="#p48" transform="translate(193.0 1023.0) scale(0.13)"/></g>
+<text x="42" y="1060" class="d" fill="#B8BCC1">An underwater aquarium with fish drifting</text>
+<text x="42" y="1081" class="d" fill="#B8BCC1">past. Deep teal and sea blue, calm and slow,</text>
+<text x="42" y="1102" class="d" fill="#B8BCC1">like watching a tank.</text>
+<text x="42" y="1119" class="d" fill="#EDEDEA">by HolyArrs · 954 downloads</text>
 </g>
 <g class="r" style="animation-delay:560ms">
 <rect x="28" y="1155" width="388" height="145" fill="#E5483C"/>
 <rect x="24.75" y="1151.75" width="386.5" height="143.5" fill="#25292D" stroke="#EDEDEA" stroke-width="1.5"/>
 <rect x="39.5" y="1164.5" width="31" height="31" fill="#16181B" stroke="#EDEDEA"/>
-<image x="42" y="1167" width="26" height="26" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNiAyNiI+PHJlY3Qgd2lkdGg9IjI2IiBoZWlnaHQ9IjI2IiBmaWxsPSIjMGIwZDE4Ii8+PHJlY3QgeD0iNyIgeT0iNyIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyIiBmaWxsPSIjZjJiNTQyIi8+PC9zdmc+"/>
-<text x="84" y="1188" class="nm" textLength="118" fill="#EDEDEA">Rose Window</text>
-<rect x="219" y="1171" width="52" height="22" fill="#EDEDEA"/>
-<rect x="216" y="1168" width="52" height="22" fill="#E5483C"/>
-<g fill="#FFFFFF"><use href="#p86" transform="translate(224.1 1184.0) scale(0.13)"/><use href="#p49" transform="translate(234.2 1184.0) scale(0.13)"/><use href="#p46" transform="translate(240.0 1184.0) scale(0.13)"/><use href="#p49" transform="translate(243.6 1184.0) scale(0.13)"/><use href="#p46" transform="translate(249.3 1184.0) scale(0.13)"/><use href="#p48" transform="translate(252.9 1184.0) scale(0.13)"/></g>
-<text x="42" y="1221" class="d" fill="#B8BCC1">A cathedral rose window. Coloured light falls</text>
-<text x="42" y="1242" class="d" fill="#B8BCC1">through a dark nave at night, and lands on</text>
-<text x="42" y="1263" class="d" fill="#B8BCC1">warm limestone by day.</text>
-<text x="42" y="1280" class="d" fill="#EDEDEA">by Baptiste · 58 downloads</text>
+<image x="42" y="1167" width="26" height="26" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNiAyNiI+PHJlY3Qgd2lkdGg9IjI2IiBoZWlnaHQ9IjI2IiBmaWxsPSIjMjAyMzI2Ii8+PHJlY3QgeD0iNyIgeT0iNyIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyIiBmaWxsPSIjZDIyZjI1Ii8+PC9zdmc+"/>
+<text x="84" y="1188" class="nm" textLength="49" fill="#EDEDEA">Retro</text>
+<rect x="150" y="1171" width="55" height="22" fill="#EDEDEA"/>
+<rect x="147" y="1168" width="55" height="22" fill="#E5483C"/>
+<g fill="#FFFFFF"><use href="#p86" transform="translate(154.7 1184.0) scale(0.13)"/><use href="#p49" transform="translate(164.8 1184.0) scale(0.13)"/><use href="#p46" transform="translate(170.6 1184.0) scale(0.13)"/><use href="#p48" transform="translate(174.2 1184.0) scale(0.13)"/><use href="#p46" transform="translate(183.2 1184.0) scale(0.13)"/><use href="#p48" transform="translate(186.8 1184.0) scale(0.13)"/></g>
+<text x="42" y="1221" class="d" fill="#B8BCC1">Old desktop computer style. Grey windows,</text>
+<text x="42" y="1242" class="d" fill="#B8BCC1">sharp black borders and pixel fonts, like the</text>
+<text x="42" y="1263" class="d" fill="#B8BCC1">90s all over again.</text>
+<text x="42" y="1280" class="d" fill="#EDEDEA">by HolyArrs · 963 downloads</text>
 </g>
 <g class="r" style="animation-delay:640ms">
 <rect x="28" y="1316" width="388" height="145" fill="#E5483C"/>
 <rect x="24.75" y="1312.75" width="386.5" height="143.5" fill="#25292D" stroke="#EDEDEA" stroke-width="1.5"/>
 <rect x="39.5" y="1325.5" width="31" height="31" fill="#16181B" stroke="#EDEDEA"/>
-<image x="42" y="1328" width="26" height="26" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNiAyNiI+PHJlY3Qgd2lkdGg9IjI2IiBoZWlnaHQ9IjI2IiBmaWxsPSIjMTExMjFlIi8+PHJlY3QgeD0iNyIgeT0iNyIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyIiBmaWxsPSIjZmY2YWM4Ii8+PC9zdmc+"/>
-<text x="84" y="1349" class="nm" textLength="103" fill="#EDEDEA">Shinjuku 84</text>
-<rect x="204" y="1332" width="52" height="22" fill="#EDEDEA"/>
-<rect x="201" y="1329" width="52" height="22" fill="#E5483C"/>
-<g fill="#FFFFFF"><use href="#p86" transform="translate(209.2 1345.0) scale(0.13)"/><use href="#p49" transform="translate(219.3 1345.0) scale(0.13)"/><use href="#p46" transform="translate(225.1 1345.0) scale(0.13)"/><use href="#p48" transform="translate(228.7 1345.0) scale(0.13)"/><use href="#p46" transform="translate(237.7 1345.0) scale(0.13)"/><use href="#p49" transform="translate(241.3 1345.0) scale(0.13)"/></g>
-<text x="42" y="1382" class="d" fill="#B8BCC1">Neon signs over a wet Tokyo street in 1984.</text>
-<text x="42" y="1403" class="d" fill="#B8BCC1">Hot pink and cyan on midnight blue in the</text>
-<text x="42" y="1424" class="d" fill="#B8BCC1">dark, a pastel dawn in the light.</text>
-<text x="42" y="1441" class="d" fill="#EDEDEA">by Baptiste · 26 downloads</text>
+<image x="42" y="1328" width="26" height="26" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNiAyNiI+PHJlY3Qgd2lkdGg9IjI2IiBoZWlnaHQ9IjI2IiBmaWxsPSIjMGIwZDE4Ii8+PHJlY3QgeD0iNyIgeT0iNyIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyIiBmaWxsPSIjZjJiNTQyIi8+PC9zdmc+"/>
+<text x="84" y="1349" class="nm" textLength="118" fill="#EDEDEA">Rose Window</text>
+<rect x="219" y="1332" width="52" height="22" fill="#EDEDEA"/>
+<rect x="216" y="1329" width="52" height="22" fill="#E5483C"/>
+<g fill="#FFFFFF"><use href="#p86" transform="translate(224.1 1345.0) scale(0.13)"/><use href="#p49" transform="translate(234.2 1345.0) scale(0.13)"/><use href="#p46" transform="translate(240.0 1345.0) scale(0.13)"/><use href="#p49" transform="translate(243.6 1345.0) scale(0.13)"/><use href="#p46" transform="translate(249.3 1345.0) scale(0.13)"/><use href="#p48" transform="translate(252.9 1345.0) scale(0.13)"/></g>
+<text x="42" y="1382" class="d" fill="#B8BCC1">A cathedral rose window. Coloured light falls</text>
+<text x="42" y="1403" class="d" fill="#B8BCC1">through a dark nave at night, and lands on</text>
+<text x="42" y="1424" class="d" fill="#B8BCC1">warm limestone by day.</text>
+<text x="42" y="1441" class="d" fill="#EDEDEA">by Baptiste · 61 downloads</text>
+</g>
+<g class="r" style="animation-delay:720ms">
+<rect x="28" y="1477" width="388" height="145" fill="#E5483C"/>
+<rect x="24.75" y="1473.75" width="386.5" height="143.5" fill="#25292D" stroke="#EDEDEA" stroke-width="1.5"/>
+<rect x="39.5" y="1486.5" width="31" height="31" fill="#16181B" stroke="#EDEDEA"/>
+<image x="42" y="1489" width="26" height="26" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNiAyNiI+PHJlY3Qgd2lkdGg9IjI2IiBoZWlnaHQ9IjI2IiBmaWxsPSIjMTExMjFlIi8+PHJlY3QgeD0iNyIgeT0iNyIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyIiBmaWxsPSIjZmY2YWM4Ii8+PC9zdmc+"/>
+<text x="84" y="1510" class="nm" textLength="103" fill="#EDEDEA">Shinjuku 84</text>
+<rect x="204" y="1493" width="52" height="22" fill="#EDEDEA"/>
+<rect x="201" y="1490" width="52" height="22" fill="#E5483C"/>
+<g fill="#FFFFFF"><use href="#p86" transform="translate(209.2 1506.0) scale(0.13)"/><use href="#p49" transform="translate(219.3 1506.0) scale(0.13)"/><use href="#p46" transform="translate(225.1 1506.0) scale(0.13)"/><use href="#p48" transform="translate(228.7 1506.0) scale(0.13)"/><use href="#p46" transform="translate(237.7 1506.0) scale(0.13)"/><use href="#p49" transform="translate(241.3 1506.0) scale(0.13)"/></g>
+<text x="42" y="1543" class="d" fill="#B8BCC1">Neon signs over a wet Tokyo street in 1984.</text>
+<text x="42" y="1564" class="d" fill="#B8BCC1">Hot pink and cyan on midnight blue in the</text>
+<text x="42" y="1585" class="d" fill="#B8BCC1">dark, a pastel dawn in the light.</text>
+<text x="42" y="1602" class="d" fill="#EDEDEA">by Baptiste · 30 downloads</text>
 </g>
 </svg>

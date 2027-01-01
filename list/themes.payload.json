@@ -1,6 +1,6 @@
 {
 	"kind": "themes",
-	"counter": 11,
+	"counter": 12,
 	"entries": [
 		{
 			"id": "blue-spheres",
@@ -56,6 +56,14 @@
 			"sha256": "8d925e2d3c3b5f4c48da18525d162e7abc69b64c031d1d11b511a55ea147e4df",
 			"size": 50859,
 			"name": "Glass",
+			"min_app_version": "1.4.0"
+		},
+		{
+			"id": "gold-dust",
+			"version": "1.0.0",
+			"sha256": "d7a0676d9be54712aeb9c6df3ddb8138ca3760629cb8544575b7d3d1180f9036",
+			"size": 1379909,
+			"name": "Gold Dust",
 			"min_app_version": "1.4.0"
 		},
 		{
