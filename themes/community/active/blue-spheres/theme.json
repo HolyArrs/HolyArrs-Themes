@@ -1,0 +1,134 @@
+{
+	"format": 1,
+	"id": "blue-spheres",
+	"name": "Blue Spheres",
+	"author": "frogskywater",
+	"github": "FrogSkyWater",
+	"version": "1.0.0",
+	"description": "Blue spheres drifting through deep blue, like a 90s console menu. Best in dark mode. In light mode they float over a grey tiled wall.",
+	"light": {
+		"bg": "#b7b6be",
+		"surface-1": "#dddce2",
+		"surface-2": "#cbcad2",
+		"surface-3": "#c2c1ca",
+		"line": "#a4a3ae",
+		"line-strong": "#55545f",
+		"text": "#15141b",
+		"text-muted": "#383742",
+		"text-faint": "#42414c",
+		"accent": "#a30d12",
+		"accent-text": "#6a070b",
+		"on-accent": "#ffffff",
+		"inverse": "#15141b",
+		"ok": "#0b5434",
+		"wait": "#6b4300",
+		"fail": "#8f0a22",
+		"info": "#1f3a8f",
+		"scrim": "rgb(20 19 28 / 48%)",
+		"logo-red": "#4444c4",
+		"logo-grey": "#77767f",
+		"logo-base": "#1c1c3a",
+		"logo-star": "#ffffff",
+		"logo-edge": "rgb(58 61 68 / 0%)",
+		"logo-ring": "#4444c4",
+		"logo-track": "rgb(56 55 66 / 30%)"
+	},
+	"dark": {
+		"bg": "#04041e",
+		"surface-1": "#0c0c4a",
+		"surface-2": "#1a1a6e",
+		"surface-3": "#292990",
+		"line": "#2f2f94",
+		"line-strong": "#7c7ce0",
+		"text": "#ffffff",
+		"text-muted": "#c6c6f2",
+		"text-faint": "#aeaee4",
+		"accent": "#e0218a",
+		"accent-text": "#ff8ccb",
+		"on-accent": "#ffffff",
+		"inverse": "#ffffff",
+		"ok": "#5df06a",
+		"wait": "#ffd52e",
+		"fail": "#ff7a6b",
+		"info": "#4fe0ff",
+		"scrim": "rgb(2 2 18 / 62%)",
+		"logo-red": "#7676ff",
+		"logo-grey": "#4646b4",
+		"logo-base": "#08082e",
+		"logo-star": "#ffffff",
+		"logo-edge": "#4a4ab8",
+		"logo-ring": "#7676ff",
+		"logo-track": "rgb(198 198 242 / 30%)"
+	},
+	"type": {
+		"display": "geist",
+		"ui": "geist",
+		"weight": 800,
+		"uppercase": true,
+		"tracking": 0.02
+	},
+	"shape": {
+		"radius": 0,
+		"border": 1,
+		"shadow": "hard",
+		"controls": "classic"
+	},
+	"effects": {
+		"glass": false,
+		"glow": false,
+		"pattern": "none",
+		"motion": "normal",
+		"particles": "none",
+		"amount": 50,
+		"logo": "none",
+		"size": 1,
+		"speed": 1,
+		"tint": "own"
+	},
+	"decor": {
+		"iconTiles": "rainbow",
+		"pickedStyle": "fill"
+	},
+	"backdrop": {
+		"light": {
+			"image": "light.webp",
+			"phoneImage": "light-phone.webp",
+			"video": "light.mp4",
+			"card": "light-card.webp",
+			"anchor": "50% 50%",
+			"wash": 85,
+			"washEnd": 85,
+			"minimal": "hide"
+		},
+		"dark": {
+			"image": "dark.webp",
+			"phoneImage": "dark-phone.webp",
+			"video": "dark.mp4",
+			"card": "dark-card.webp",
+			"anchor": "50% 50%",
+			"wash": 65,
+			"washEnd": 65,
+			"minimal": "hide"
+		}
+	},
+	"overrides": {
+		"light": {
+			"edge": {
+				"ink": "#55545f",
+				"drop": "#6d6c78",
+				"hi": "#f6f5fa",
+				"lo": "#96959f",
+				"hardShadow": "#6d6c78"
+			}
+		},
+		"dark": {
+			"edge": {
+				"ink": "#7c7ce0",
+				"drop": "#010110",
+				"hi": "rgb(190 190 255 / 38%)",
+				"lo": "rgb(0 0 20 / 55%)",
+				"hardShadow": "#010110"
+			}
+		}
+	}
+}
